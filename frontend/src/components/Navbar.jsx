@@ -1,3 +1,4 @@
+// Navbar — Allan Miranda, Mirandadeveloper.
 import { useEffect, useState } from 'react'
 import { site } from '../config/site.js'
 
@@ -6,6 +7,7 @@ const links = [
   { label: 'Sobre', href: '#sobre' },
   { label: 'Habilidades', href: '#habilidades' },
   { label: 'Projetos', href: '#projetos' },
+  { label: 'Loja', href: '#loja' },
   { label: 'Serviços', href: '#servicos' },
   { label: 'Trajetória', href: '#trajetoria' },
   { label: 'Contato', href: '#contato' },
