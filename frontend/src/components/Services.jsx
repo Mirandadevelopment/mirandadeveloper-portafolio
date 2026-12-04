@@ -1,4 +1,6 @@
+// Serviços — Allan Miranda, Mirandadeveloper. Carrinho ÚNICO com a Loja.
 import { useMemo, useState } from 'react'
+import { useQuote } from '../store/QuoteContext.jsx'
 import { site } from '../config/site.js'
 import Magnetic from './Magnetic.jsx'
 
@@ -16,21 +18,21 @@ const categories = [
     accent: 'emerald',
     items: [
       {
-        id: 'fivem-dev-fixo',
+        id: 'svc-dev-fixo-mensal',
         title: 'Dev Fixo FiveM (mensal)',
         description: 'Manutenção da cidade, estabilidade dos sistemas, instalações, atualizações e suporte contínuo.',
         price: 350,
         period: '/mês',
       },
       {
-        id: 'fivem-dev-fixo-plus',
+        id: 'svc-dev-fixo-plus',
         title: 'Dev Fixo FiveM Plus (mensal)',
         description: 'Plano mensal com prioridade, mais horas e criação de scripts sob demanda no mês.',
         price: 650,
         period: '/mês',
       },
       {
-        id: 'fivem-manutencao-pontual',
+        id: 'svc-dev-fixo-manutencao',
         title: 'Manutenção pontual da cidade',
         description: 'Diagnóstico, correção de bugs e estabilização sem contrato mensal.',
         price: 250,
@@ -45,28 +47,28 @@ const categories = [
     accent: 'cyan',
     items: [
       {
-        id: 'fivem-script-avulso',
+        id: 'svc-fivem-script',
         title: 'Criação de script FiveM',
         description: 'Jobs, inventário, economia, HUD e sistemas sob medida (QBcore/Creative).',
         price: 280,
         period: '',
       },
       {
-        id: 'fivem-instalacao',
+        id: 'svc-fivem-instalacao',
         title: 'Instalação e atualização de scripts',
         description: 'Instalação, configuração e atualização de recursos com testes de estabilidade.',
         price: 150,
         period: '',
       },
       {
-        id: 'script-fivem',
+        id: 'svc-fivem-completo',
         title: 'Script FiveM customizado (completo)',
         description: 'Sistema mais robusto de inventário, economia ou jobs exclusivos.',
         price: 850,
         period: '',
       },
       {
-        id: 'otimizacao-fivem',
+        id: 'svc-fivem-otimizacao',
         title: 'Otimização de base FiveM',
         description: 'Redução de ms/tick, limpeza de recursos e estabilidade em servidores grandes.',
         price: 550,
@@ -81,21 +83,21 @@ const categories = [
     accent: 'yellow',
     items: [
       {
-        id: 'python-automacao',
+        id: 'svc-python-automacao',
         title: 'Automação com Python',
         description: 'Scripts para automatizar tarefas, planilhas, relatórios e fluxos operacionais.',
         price: 450,
         period: '',
       },
       {
-        id: 'python-bot',
+        id: 'svc-python-bot',
         title: 'Bot / integração em Python',
         description: 'Bots de monitoramento, integração com APIs e automações sob medida.',
         price: 550,
         period: '',
       },
       {
-        id: 'python-dados',
+        id: 'svc-python-dados',
         title: 'Scripts de dados e relatórios',
         description: 'Tratamento de dados, geração de relatórios e apoio a decisões operacionais.',
         price: 500,
@@ -110,21 +112,21 @@ const categories = [
     accent: 'lime',
     items: [
       {
-        id: 'api-backend',
+        id: 'svc-node-api',
         title: 'API REST / Backend Node.js',
         description: 'API escalável com autenticação, banco de dados e documentação.',
         price: 1800,
         period: '',
       },
       {
-        id: 'automacao-node',
+        id: 'svc-node-automacao',
         title: 'Automação com Node.js',
         description: 'Fluxos automatizados, integrações e scripts de alta performance.',
         price: 650,
         period: '',
       },
       {
-        id: 'whatsapp-integracao',
+        id: 'svc-node-whatsapp',
         title: 'Integração WhatsApp Business',
         description: 'Fluxos automatizados, notificações e atendimento via WhatsApp.',
         price: 450,
@@ -139,28 +141,28 @@ const categories = [
     accent: 'purple',
     items: [
       {
-        id: 'landing',
+        id: 'svc-web-landing',
         title: 'Landing Page profissional',
         description: 'Página de alta conversão, responsiva, animada e otimizada para SEO.',
         price: 800,
         period: '',
       },
       {
-        id: 'site-institucional',
+        id: 'svc-web-institucional',
         title: 'Site institucional (até 5 páginas)',
         description: 'Site completo com seções, formulário de contato e design personalizado.',
         price: 1600,
         period: '',
       },
       {
-        id: 'ecommerce',
+        id: 'svc-web-ecommerce',
         title: 'E-commerce básico',
         description: 'Loja online com catálogo, carrinho e integração de pagamento.',
         price: 3800,
         period: '',
       },
       {
-        id: 'dashboard',
+        id: 'svc-web-dashboard',
         title: 'Dashboard / painel web',
         description: 'Painel administrativo com relatórios, gráficos e controle de usuários.',
         price: 2200,
@@ -175,14 +177,14 @@ const categories = [
     accent: 'indigo',
     items: [
       {
-        id: 'bot-discord-basico',
+        id: 'svc-discord-tickets',
         title: 'Bot Discord (tickets + whitelist)',
         description: 'Bot de tickets, whitelist automatizada e moderação essencial.',
         price: 350,
         period: '',
       },
       {
-        id: 'bot-discord-avancado',
+        id: 'svc-discord-avancado',
         title: 'Bot Discord avançado',
         description: 'Dashboard, níveis, integração com APIs e automação completa.',
         price: 850,
@@ -197,14 +199,14 @@ const categories = [
     accent: 'blue',
     items: [
       {
-        id: 'estoque-logistica',
+        id: 'svc-sistemas-estoque',
         title: 'Sistema de estoque / logística',
         description: 'Controle de materiais, compras, inventário e relatórios de almoxarifado.',
         price: 2800,
         period: '',
       },
       {
-        id: 'consultoria',
+        id: 'svc-sistemas-consultoria',
         title: 'Consultoria técnica (pacote 5h)',
         description: 'Diagnóstico de infraestrutura, código, performance e arquitetura.',
         price: 300,
@@ -264,39 +266,16 @@ function priceLabel(s) {
 
 export default function Services() {
   const [openCat, setOpenCat] = useState('dev-fixo')
-  const [selected, setSelected] = useState(() => new Set())
-  const [clientName, setClientName] = useState('')
-
-  const toggleItem = (id) => {
-    setSelected((prev) => {
-      const next = new Set(prev)
-      if (next.has(id)) next.delete(id)
-      else next.add(id)
-      return next
-    })
-  }
+  // Carrinho ÚNICO (Loja + Serviços): o mesmo estado, totais e nome do
+  // cliente da Loja (#loja). Não existe mais seleção local aqui.
+  const { cart, toggleCart, totals, clientName, setClientName, buildWhatsAppUrl, setCartOpen } = useQuote()
 
   const selectedList = useMemo(
-    () => allItems.filter((s) => selected.has(s.id)),
-    [selected],
+    () => allItems.filter((s) => cart.includes(s.id)),
+    [cart],
   )
 
-  const total = useMemo(
-    () => selectedList.reduce((sum, s) => sum + s.price, 0),
-    [selectedList],
-  )
-
-  const hasMonthly = selectedList.some((s) => s.period === '/mês')
-
-  const buildWhatsAppUrl = () => {
-    const lines = selectedList.map((s) => `• [${s.categoryTitle}] ${s.title}: ${priceLabel(s)}`)
-    const namePart = clientName.trim() ? `Nome: ${clientName.trim()}\n\n` : ''
-    const totalLine = hasMonthly
-      ? `*Total estimado: ${formatBRL(total)}* (itens mensais se aplicam por mês)`
-      : `*Total estimado: ${formatBRL(total)}*`
-    const text = `Olá Allan! Fiz um orçamento no site mirandadeveloper:\n\n${namePart}${lines.join('\n')}\n\n${totalLine}\n\nGostaria de conversar. Se precisar, podemos negociar para caber no meu orçamento.`
-    return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`
-  }
+  const hasMonthly = totals.hasMonthly
 
   return (
     <section id="servicos" className="relative py-24">
@@ -319,7 +298,7 @@ export default function Services() {
             {categories.map((cat) => {
               const isOpen = openCat === cat.id
               const accent = accentMap[cat.accent] || accentMap.cyan
-              const selectedInCat = cat.items.filter((i) => selected.has(i.id)).length
+              const selectedInCat = cat.items.filter((i) => cart.includes(i.id)).length
 
               return (
                 <div
@@ -368,12 +347,12 @@ export default function Services() {
                     <div className="overflow-hidden">
                       <div className="space-y-3 border-t border-night-700 px-5 pb-5 pt-4">
                         {cat.items.map((item) => {
-                          const isOn = selected.has(item.id)
+                          const isOn = cart.includes(item.id)
                           return (
                             <button
                               key={item.id}
                               type="button"
-                              onClick={() => toggleItem(item.id)}
+                              onClick={() => toggleCart(item.id)}
                               aria-pressed={isOn}
                               className={`flex w-full items-start gap-3 rounded-xl border p-4 text-left transition-all ${
                                 isOn
@@ -455,14 +434,24 @@ export default function Services() {
               </ul>
 
               <div className="mt-5 border-t border-night-700 pt-4">
-                <div className="flex items-end justify-between">
-                  <span className="text-sm text-slate-400">Total estimado</span>
-                  <span className="font-display text-2xl font-extrabold text-gradient">
-                    {formatBRL(total)}
-                  </span>
-                </div>
+                {totals.oneOff > 0 && (
+                  <div className="flex items-end justify-between">
+                    <span className="text-sm text-slate-400">Valor único (a partir de)</span>
+                    <span className="font-display text-2xl font-extrabold text-gradient">
+                      {formatBRL(totals.oneOff)}
+                    </span>
+                  </div>
+                )}
+                {totals.monthly > 0 && (
+                  <div className="mt-2 flex items-end justify-between">
+                    <span className="text-sm text-slate-400">Mensalidade (a partir de)</span>
+                    <span className="font-display text-xl font-extrabold text-gradient">
+                      {formatBRL(totals.monthly)}/mês
+                    </span>
+                  </div>
+                )}
                 {hasMonthly && (
-                  <p className="mt-1 text-right text-[11px] text-slate-500">Inclui item(ns) mensal(is)</p>
+                  <p className="mt-1 text-right text-[11px] text-slate-500">Os itens mensais são cobrados todo mês, além do valor único.</p>
                 )}
               </div>
 
@@ -488,6 +477,14 @@ export default function Services() {
                   Enviar no WhatsApp
                 </a>
               </Magnetic>
+
+              <button
+                type="button"
+                onClick={() => setCartOpen(true)}
+                className="mt-3 w-full rounded-lg border border-neon-cyan/40 px-6 py-3 text-sm font-semibold text-neon-cyan transition-colors hover:bg-neon-cyan/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan"
+              >
+                Ver lista de orçamento (Loja + Serviços)
+              </button>
 
               <p className="mt-3 text-center text-[11px] text-slate-500">
                 Pode negociar · WhatsApp {site.phone}
