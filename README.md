@@ -1,6 +1,15 @@
 # Allan Miranda — Portfólio
 
+Autor: Allan Miranda — Mirandadeveloper
+
 Portfólio pessoal em **Dark Cyberpunk / Modern Tech** para Allan Miranda, Desenvolvedor Full Stack e Especialista FiveM (Lua/JS), com foco em automação para Discord e sistemas de gestão.
+
+## Loja
+
+Vitrine de serviços e projetos em `#loja`, com busca, filtros,
+ordenação, favoritos e carrinho ÚNICO de orçamento (Loja + Serviços),
+com os preços reais publicados no site. Autoria: Allan Miranda —
+Mirandadeveloper.
 
 ## Stack
 
