@@ -42,14 +42,14 @@ export default function QuoteCart() {
     <>
       <button type="button" onClick={() => setCartOpen(true)}
         aria-label={`Abrir lista de orçamento, ${cartItems.length} ${cartItems.length === 1 ? 'item' : 'itens'}`}
-        className="fixed right-5 bottom-20 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-r from-neon-cyan to-neon-purple text-night-950 shadow-xl shadow-black/50 transition-transform duration-200 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+        className={`fixed right-5 bottom-20 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-r from-neon-cyan to-neon-purple text-night-950 shadow-xl shadow-black/50 transition-transform duration-200 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan ${cartItems.length > 0 ? 'cart-fab--has-items' : ''}`}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-6 w-6" aria-hidden="true">
           <path strokeLinecap="round" strokeLinejoin="round" d="M3 3h2l2.6 12.5a2 2 0 0 0 2 1.5h8.8a2 2 0 0 0 2-1.6L22 7H6" />
           <circle cx="10" cy="21" r="1.6" />
           <circle cx="18" cy="21" r="1.6" />
         </svg>
         {cartItems.length > 0 && (
-          <span className="absolute -top-1 -right-1 flex h-6 min-w-6 items-center justify-center rounded-full bg-white px-1 font-mono text-xs font-bold text-night-950">{cartItems.length}</span>
+          <span key={cartItems.length} className="cart-badge-pop absolute -top-1 -right-1 flex h-6 min-w-6 items-center justify-center rounded-full bg-white px-1 font-mono text-xs font-bold text-night-950">{cartItems.length}</span>
         )}
       </button>
 
@@ -57,7 +57,7 @@ export default function QuoteCart() {
         <div className="fixed inset-0 z-[80]" role="presentation" onClick={() => setCartOpen(false)}>
           <div className="absolute inset-0 bg-night-950/85 backdrop-blur-sm" aria-hidden="true" />
           <aside role="dialog" aria-modal="true" aria-label="Lista de orçamento"
-            className="absolute top-0 right-0 flex h-full w-full max-w-md flex-col border-l border-neon-cyan/20 bg-night-900/95 shadow-2xl shadow-black/60"
+            className="cart-drawer absolute top-0 right-0 flex h-full w-full max-w-md flex-col border-l border-neon-cyan/20 bg-night-900/95 shadow-2xl shadow-black/60"
             onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between border-b border-night-700 px-6 py-5">
               <div>
@@ -80,14 +80,14 @@ export default function QuoteCart() {
                   <p className="font-display font-bold text-white">Sua lista está vazia</p>
                   <p className="mx-auto mt-2 max-w-xs text-sm text-slate-400">Volte à loja ou aos Serviços e toque em “+ Orçamento”. Os dois usam a mesma lista.</p>
                   <a href="#loja" onClick={() => setCartOpen(false)}
-                    className="mt-6 inline-block rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-6 py-3 text-sm font-semibold text-night-950 transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+                    className="btn-shine mt-6 inline-block rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-6 py-3 text-sm font-semibold text-night-950 transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
                     Explorar a loja
                   </a>
                 </div>
               ) : (
                 <ul className="space-y-3">
-                  {cartItems.map((item) => (
-                    <li key={item.id} className="glass neon-border flex items-start gap-3 rounded-xl p-4">
+                  {cartItems.map((item, index) => (
+                    <li key={item.id} className="cart-item glass neon-border flex items-start gap-3 rounded-xl p-4" style={{ '--stagger': `${Math.min(index, 9) * 45}ms` }}>
                       <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${item.gradient} font-display text-sm font-bold text-white`}>
                         {item.title.slice(0, 2).toUpperCase()}
                       </div>
@@ -123,7 +123,7 @@ export default function QuoteCart() {
                 <p className="mt-2 text-xs text-slate-500">Pagamento geralmente 50% no início e 50% na entrega, ou por marcos.</p>
                 {whatsappUrl && (
                   <a href={whatsappUrl} target="_blank" rel="noreferrer"
-                    className="mt-4 block w-full rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-6 py-3.5 text-center font-semibold text-night-950 transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+                    className="btn-shine mt-4 block w-full rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-6 py-3.5 text-center font-semibold text-night-950 transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
                     Enviar pedido pelo WhatsApp
                   </a>
                 )}

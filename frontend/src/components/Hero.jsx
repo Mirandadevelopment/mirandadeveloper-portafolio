@@ -2,8 +2,17 @@ import { useEffect, useState } from 'react'
 import { useInView, prefersReducedMotion } from '../hooks/useInView.js'
 import GlitchText from './GlitchText.jsx'
 import Magnetic from './Magnetic.jsx'
+import Terminal from './Terminal.jsx'
+// NATALINO — remover em janeiro: contagens regressivas para o Natal e o Ano Novo.
+import CountdownAnoNovo from './CountdownAnoNovo.jsx'
+import CountdownNatal from './CountdownNatal.jsx'
 import { site } from '../config/site.js'
 import { recordPortfolioEvent } from '../lib/supabase.js'
+
+// NATALINO — remover em janeiro: pisca-pisca do hero (estilo Bilal:
+// luzes em sequência sobre o fundo cyberpunk). Número de lâmpadas e
+// a curva (seno) são só visuais.
+const GARLAND_DOTS = 28
 
 const phrases = [
   'Desenvolvedor Full Stack',
@@ -90,6 +99,15 @@ export default function Hero() {
       <div className="hero-atmosphere absolute inset-0 -z-10" />
       <div className="grid-overlay absolute inset-0 -z-10" />
       <div className="hero-shell relative z-10 mx-auto w-full max-w-7xl px-6">
+        {/* NATALINO — remover em janeiro: pisca-pisca no topo do hero. */}
+        <div className="xmas-garland" aria-hidden="true">
+          {Array.from({ length: GARLAND_DOTS }, (_, i) => (
+            <span
+              key={i}
+              style={{ '--sag': `${Math.round(10 * Math.sin((i / (GARLAND_DOTS - 1)) * Math.PI))}px` }}
+            />
+          ))}
+        </div>
         <div className="hero-topline">
           <span><span className="hero-status-dot" /> MIRANDA.DEV <span className="hero-topline-muted">/ INTERFACE 01</span></span>
           <span className="hero-location">MAGÉ, RJ <span>—</span> BRASIL</span>
@@ -133,6 +151,13 @@ export default function Hero() {
                 </a>
               </Magnetic>
             </div>
+
+            <Terminal />
+            {/* NATALINO — remover em janeiro: Natal ao lado do Ano Novo. */}
+            <div className="xmas-countdowns">
+              <CountdownNatal />
+              <CountdownAnoNovo />
+            </div>
           </div>
 
           <div className="hero-visual" aria-label={`Foto de perfil de ${site.profileName}`}>
@@ -151,6 +176,8 @@ export default function Hero() {
                 referrerPolicy="no-referrer"
               />
             </div>
+            {/* NATALINO — remover em janeiro: gorro no retrato (só CSS). */}
+            <span className="santa-hat" aria-hidden="true" />
             <span className="hero-visual-index">FIG. 01 <span>—</span> HUMAN / MACHINE</span>
             <div className="hero-code-chip" aria-hidden="true">
               <span className="hero-code-dot" />
