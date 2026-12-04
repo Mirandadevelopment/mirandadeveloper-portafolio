@@ -1,3 +1,4 @@
+// Rodapé — Allan Miranda, Mirandadeveloper.
 import { site } from '../config/site.js'
 
 const socials = [
@@ -10,6 +11,7 @@ const nav = [
   { label: 'Sobre', href: '#sobre' },
   { label: 'Habilidades', href: '#habilidades' },
   { label: 'Projetos', href: '#projetos' },
+  { label: 'Loja', href: '#loja' },
   { label: 'Serviços', href: '#servicos' },
   { label: 'Contato', href: '#contato' },
 ]
@@ -53,7 +55,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-night-800 pt-6 text-center text-xs text-slate-500 sm:flex-row">
-          <p>&copy; {new Date().getFullYear()} {site.name} — Desenvolvido com disciplina &amp; precisão.</p>
+          <p>&copy; {new Date().getFullYear()} Allan Miranda — Mirandadeveloper · Desenvolvido com disciplina &amp; precisão.</p>
           <a href="#inicio" className="text-neon-cyan transition-colors hover:text-neon-purple">
             voltar ao topo &uarr;
           </a>
