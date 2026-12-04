@@ -1,5 +1,17 @@
 // App — Allan Miranda, Mirandadeveloper.
-import { useEffect } from 'react'
+// REDESIGN 3D NATALINO (2026-12-04): reestruturação completa, não
+// camada por cima. Ordem única e sem duplicação:
+// Hero (cockpit) → Mapa de nós → Sobre (dossiê) → Habilidades →
+// Loja (catálogo único, 21 serviços + 6 projetos) → Projetos
+// (hangar, com likes/stats do Supabase) → Serviços (atalho para a
+// Loja, sem listar os 21 itens de novo) → Processo → FAQ → Sistema
+// → Trajetória → Depoimentos → Feedback → Contato.
+// Removidos da ordem: Marquee (as techs já estão em Habilidades e
+// na Loja) e os CodeDivider "módulo:" (substituídos pela barra de
+// módulo do cockpit, em CSS). Nenhum conteúdo real foi apagado:
+// Feedback, LikeDislike, stats do Supabase, favoritos da Loja e o
+// carrinho único continuam com a mesma lógica e os mesmos dados.
+import { useEffect, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { prefersReducedMotion } from './hooks/useInView.js'
@@ -15,7 +27,7 @@ import FloatingWhatsApp from './components/FloatingWhatsApp.jsx'
 import ClickBurst from './components/ClickBurst.jsx'
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
-import Marquee from './components/Marquee.jsx'
+import CockpitNav from './components/CockpitNav.jsx'
 import About from './components/About.jsx'
 import Skills from './components/Skills.jsx'
 import Portfolio from './components/Portfolio.jsx'
@@ -26,7 +38,6 @@ import SystemSection from './components/SystemSection.jsx'
 import Timeline from './components/Timeline.jsx'
 import Testimonials from './components/Testimonials.jsx'
 import Feedback from './components/Feedback.jsx'
-import CodeDivider from './components/CodeDivider.jsx'
 import Contact from './components/Contact.jsx'
 import { QuoteProvider } from './store/QuoteContext.jsx'
 import Store from './components/Store.jsx'
@@ -36,7 +47,28 @@ import { recordPortfolioEvent } from './lib/supabase.js'
 
 gsap.registerPlugin(ScrollTrigger)
 
+const PRO_MODE_KEY = 'mirandadeveloper-pro-mode'
+
 export default function App() {
+  // PRO MODE (estilo Bilal): intensifica animações, brilhos e
+  // partículas do cockpit. É só visual — nada de conteúdo muda.
+  const [proMode, setProMode] = useState(() => {
+    try {
+      return window.localStorage.getItem(PRO_MODE_KEY) === '1'
+    } catch {
+      return false
+    }
+  })
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('pro-mode', proMode)
+    try {
+      window.localStorage.setItem(PRO_MODE_KEY, proMode ? '1' : '0')
+    } catch {
+      /* localStorage indisponível */
+    }
+  }, [proMode])
+
   useEffect(() => {
     try {
       if (sessionStorage.getItem('md-site-view-recorded')) return
@@ -160,28 +192,26 @@ export default function App() {
       <div className="scanlines" aria-hidden="true" />
       <div className="site-grid-bg" aria-hidden="true" />
       <div className="scan-band" aria-hidden="true" />
+      <div className="cockpit-starfield" aria-hidden="true" />
       <CustomCursor />
       <ParticleBackground />
       <CodeRain global opacity={0.1} speed={0.85} />
       {/* NATALINO — remover em janeiro. */}
       <Snowfall />
-      <Navbar />
+      <Navbar proMode={proMode} onToggleProMode={() => setProMode((v) => !v)} />
       <main id="conteudo" className="relative z-10">
-        <Hero />
-        <Marquee />
+        <Hero proMode={proMode} onToggleProMode={() => setProMode((v) => !v)} />
+        <CockpitNav />
         <About />
         <Skills />
-        <CodeDivider label="módulo: projetos" />
-        <Portfolio />
         <Store />
-        <CodeDivider label="módulo: orçamento" />
+        <Portfolio />
         <Services />
         <Process />
         <FAQ />
         <SystemSection />
         <Timeline />
         <Testimonials />
-        <CodeDivider label="módulo: feedback" />
         <Feedback />
         <Contact />
       </main>

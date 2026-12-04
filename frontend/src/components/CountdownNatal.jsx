@@ -20,6 +20,7 @@ export default function CountdownNatal() {
       srTarget="o Natal"
       doneText="Feliz Natal! Que venham muitos projetos de presente."
       modifier="countdown-natal"
+      title="Contagem regressiva para o Natal"
     />
   )
 }

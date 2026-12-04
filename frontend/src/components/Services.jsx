@@ -1,284 +1,72 @@
-// Serviços — Allan Miranda, Mirandadeveloper. Carrinho ÚNICO com a Loja.
+// Serviços — Allan Miranda, Mirandadeveloper.
+// REDESIGN 3D NATALINO: fim da duplicação. Antes, os mesmos 21 itens
+// com os mesmos preços apareciam DUAS vezes — na Loja (#loja, em
+// cards) e aqui (#servicos, em acordeão). Agora a Loja é o ÚNICO
+// lugar onde os itens vivem, e esta seção virou a "Central de
+// orçamento": 7 atalhos por área (título, subtítulo e preço de
+// entrada reais, calculados do catálogo store.js — nada digitado à
+// mão), e clicar num atalho filtra a Loja naquela área e rola até
+// ela. O resumo do orçamento (nome, itens selecionados, totais e
+// WhatsApp) continua aqui, com a MESMA lógica e o MESMO carrinho
+// único da Loja (useQuote) — nada foi recriado, só mudou de lugar
+// a vitrine. Os 21 itens, preços, prazos e descrições continuam
+// todos na Loja, com os mesmos ids.
 import { useMemo, useState } from 'react'
 import { useQuote } from '../store/QuoteContext.jsx'
-import { site } from '../config/site.js'
+import { services, SERVICE_CATEGORIES, formatBRL } from '../config/store.js'
+import StoreIcon from './StoreIcons.jsx'
 import Magnetic from './Magnetic.jsx'
+import { site } from '../config/site.js'
 
-/**
- * Preços de entrada acessíveis (mercado BR 2025/2026):
- * Fiverr FiveM a partir de ~R$55–R$270; bots Discord R$30–R$350;
- * landing freelancer R$800–R$1.500; host BR hora técnica ~R$60.
- * Valores “a partir de” — negociáveis conforme escopo.
- */
-const categories = [
-  {
-    id: 'dev-fixo',
-    title: 'Dev Fixo FiveM',
-    subtitle: 'Manutenção mensal da cidade',
-    accent: 'emerald',
-    items: [
-      {
-        id: 'svc-dev-fixo-mensal',
-        title: 'Dev Fixo FiveM (mensal)',
-        description: 'Manutenção da cidade, estabilidade dos sistemas, instalações, atualizações e suporte contínuo.',
-        price: 350,
-        period: '/mês',
-      },
-      {
-        id: 'svc-dev-fixo-plus',
-        title: 'Dev Fixo FiveM Plus (mensal)',
-        description: 'Plano mensal com prioridade, mais horas e criação de scripts sob demanda no mês.',
-        price: 650,
-        period: '/mês',
-      },
-      {
-        id: 'svc-dev-fixo-manutencao',
-        title: 'Manutenção pontual da cidade',
-        description: 'Diagnóstico, correção de bugs e estabilização sem contrato mensal.',
-        price: 250,
-        period: '',
-      },
-    ],
-  },
-  {
-    id: 'fivem',
-    title: 'FiveM / Lua',
-    subtitle: 'Scripts, otimização e recursos da cidade',
-    accent: 'cyan',
-    items: [
-      {
-        id: 'svc-fivem-script',
-        title: 'Criação de script FiveM',
-        description: 'Jobs, inventário, economia, HUD e sistemas sob medida (QBcore/Creative).',
-        price: 280,
-        period: '',
-      },
-      {
-        id: 'svc-fivem-instalacao',
-        title: 'Instalação e atualização de scripts',
-        description: 'Instalação, configuração e atualização de recursos com testes de estabilidade.',
-        price: 150,
-        period: '',
-      },
-      {
-        id: 'svc-fivem-completo',
-        title: 'Script FiveM customizado (completo)',
-        description: 'Sistema mais robusto de inventário, economia ou jobs exclusivos.',
-        price: 850,
-        period: '',
-      },
-      {
-        id: 'svc-fivem-otimizacao',
-        title: 'Otimização de base FiveM',
-        description: 'Redução de ms/tick, limpeza de recursos e estabilidade em servidores grandes.',
-        price: 550,
-        period: '',
-      },
-    ],
-  },
-  {
-    id: 'python',
-    title: 'Python',
-    subtitle: 'Automação, bots e scripts de dados',
-    accent: 'yellow',
-    items: [
-      {
-        id: 'svc-python-automacao',
-        title: 'Automação com Python',
-        description: 'Scripts para automatizar tarefas, planilhas, relatórios e fluxos operacionais.',
-        price: 450,
-        period: '',
-      },
-      {
-        id: 'svc-python-bot',
-        title: 'Bot / integração em Python',
-        description: 'Bots de monitoramento, integração com APIs e automações sob medida.',
-        price: 550,
-        period: '',
-      },
-      {
-        id: 'svc-python-dados',
-        title: 'Scripts de dados e relatórios',
-        description: 'Tratamento de dados, geração de relatórios e apoio a decisões operacionais.',
-        price: 500,
-        period: '',
-      },
-    ],
-  },
-  {
-    id: 'javascript',
-    title: 'JavaScript / Node.js',
-    subtitle: 'APIs, backends e automações',
-    accent: 'lime',
-    items: [
-      {
-        id: 'svc-node-api',
-        title: 'API REST / Backend Node.js',
-        description: 'API escalável com autenticação, banco de dados e documentação.',
-        price: 1800,
-        period: '',
-      },
-      {
-        id: 'svc-node-automacao',
-        title: 'Automação com Node.js',
-        description: 'Fluxos automatizados, integrações e scripts de alta performance.',
-        price: 650,
-        period: '',
-      },
-      {
-        id: 'svc-node-whatsapp',
-        title: 'Integração WhatsApp Business',
-        description: 'Fluxos automatizados, notificações e atendimento via WhatsApp.',
-        price: 450,
-        period: '',
-      },
-    ],
-  },
-  {
-    id: 'web',
-    title: 'Web / React',
-    subtitle: 'Sites, landing pages e lojas',
-    accent: 'purple',
-    items: [
-      {
-        id: 'svc-web-landing',
-        title: 'Landing Page profissional',
-        description: 'Página de alta conversão, responsiva, animada e otimizada para SEO.',
-        price: 800,
-        period: '',
-      },
-      {
-        id: 'svc-web-institucional',
-        title: 'Site institucional (até 5 páginas)',
-        description: 'Site completo com seções, formulário de contato e design personalizado.',
-        price: 1600,
-        period: '',
-      },
-      {
-        id: 'svc-web-ecommerce',
-        title: 'E-commerce básico',
-        description: 'Loja online com catálogo, carrinho e integração de pagamento.',
-        price: 3800,
-        period: '',
-      },
-      {
-        id: 'svc-web-dashboard',
-        title: 'Dashboard / painel web',
-        description: 'Painel administrativo com relatórios, gráficos e controle de usuários.',
-        price: 2200,
-        period: '',
-      },
-    ],
-  },
-  {
-    id: 'discord',
-    title: 'Discord / Bots',
-    subtitle: 'Tickets, whitelist e comunidade',
-    accent: 'indigo',
-    items: [
-      {
-        id: 'svc-discord-tickets',
-        title: 'Bot Discord (tickets + whitelist)',
-        description: 'Bot de tickets, whitelist automatizada e moderação essencial.',
-        price: 350,
-        period: '',
-      },
-      {
-        id: 'svc-discord-avancado',
-        title: 'Bot Discord avançado',
-        description: 'Dashboard, níveis, integração com APIs e automação completa.',
-        price: 850,
-        period: '',
-      },
-    ],
-  },
-  {
-    id: 'sistemas',
-    title: 'Sistemas e logística',
-    subtitle: 'Estoque, gestão e consultoria',
-    accent: 'blue',
-    items: [
-      {
-        id: 'svc-sistemas-estoque',
-        title: 'Sistema de estoque / logística',
-        description: 'Controle de materiais, compras, inventário e relatórios de almoxarifado.',
-        price: 2800,
-        period: '',
-      },
-      {
-        id: 'svc-sistemas-consultoria',
-        title: 'Consultoria técnica (pacote 5h)',
-        description: 'Diagnóstico de infraestrutura, código, performance e arquitetura.',
-        price: 300,
-        period: '',
-      },
-    ],
-  },
-]
-
-const allItems = categories.flatMap((c) => c.items.map((item) => ({ ...item, categoryId: c.id, categoryTitle: c.title })))
-
-const accentMap = {
-  emerald: {
-    badge: 'bg-emerald-400/15 text-emerald-400',
-    ring: 'ring-emerald-400/40',
-    border: 'hover:border-emerald-400/40',
-  },
-  cyan: {
-    badge: 'bg-neon-cyan/15 text-neon-cyan',
-    ring: 'ring-neon-cyan/40',
-    border: 'hover:border-neon-cyan/40',
-  },
-  yellow: {
-    badge: 'bg-yellow-400/15 text-yellow-300',
-    ring: 'ring-yellow-400/40',
-    border: 'hover:border-yellow-400/40',
-  },
-  lime: {
-    badge: 'bg-lime-400/15 text-lime-300',
-    ring: 'ring-lime-400/40',
-    border: 'hover:border-lime-400/40',
-  },
-  purple: {
-    badge: 'bg-neon-purple/15 text-neon-purple',
-    ring: 'ring-neon-purple/40',
-    border: 'hover:border-neon-purple/40',
-  },
-  indigo: {
-    badge: 'bg-indigo-400/15 text-indigo-300',
-    ring: 'ring-indigo-400/40',
-    border: 'hover:border-indigo-400/40',
-  },
-  blue: {
-    badge: 'bg-neon-blue/15 text-neon-blue',
-    ring: 'ring-neon-blue/40',
-    border: 'hover:border-neon-blue/40',
-  },
+// Subtítulos das áreas — os mesmos textos de antes, palavra por palavra.
+const SUBTITLES = {
+  'Dev Fixo FiveM': 'Manutenção mensal da cidade',
+  'FiveM / Lua': 'Scripts, otimização e recursos da cidade',
+  Python: 'Automação, bots e scripts de dados',
+  'JavaScript / Node.js': 'APIs, backends e automações',
+  'Web / React': 'Sites, landing pages e lojas',
+  'Discord / Bots': 'Tickets, whitelist e comunidade',
+  'Sistemas e Logística': 'Estoque, gestão e consultoria',
 }
 
-function formatBRL(value) {
-  return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-}
-
-function priceLabel(s) {
-  return `${formatBRL(s.price)}${s.period || ''}`
+function goToStore(category) {
+  window.dispatchEvent(
+    new CustomEvent('md:store-filter', { detail: { group: 'servicos', category } }),
+  )
+  document.getElementById('loja')?.scrollIntoView({ behavior: 'smooth' })
 }
 
 export default function Services() {
-  const [openCat, setOpenCat] = useState('dev-fixo')
-  // Carrinho ÚNICO (Loja + Serviços): o mesmo estado, totais e nome do
-  // cliente da Loja (#loja). Não existe mais seleção local aqui.
-  const { cart, toggleCart, totals, clientName, setClientName, buildWhatsAppUrl, setCartOpen } = useQuote()
+  const { cart, totals, clientName, setClientName, buildWhatsAppUrl, setCartOpen } = useQuote()
+  const [activeCat, setActiveCat] = useState(null)
+
+  const byCategory = useMemo(() => {
+    const map = new Map()
+    for (const category of SERVICE_CATEGORIES) {
+      const items = services.filter((s) => s.category === category)
+      if (items.length === 0) continue
+      const minPrice = Math.min(...items.map((s) => s.priceValue))
+      const monthly = items.some((s) => s.billing === 'monthly')
+      map.set(category, {
+        items,
+        count: items.length,
+        minPrice,
+        monthly,
+        icon: items.find((s) => s.featured)?.icon || items[0].icon,
+        gradient: items.find((s) => s.featured)?.gradient || items[0].gradient,
+      })
+    }
+    return map
+  }, [])
 
   const selectedList = useMemo(
-    () => allItems.filter((s) => cart.includes(s.id)),
+    () => services.filter((s) => cart.includes(s.id)),
     [cart],
   )
-
   const hasMonthly = totals.hasMonthly
 
   return (
-    <section id="servicos" className="relative py-24">
+    <section id="servicos" className="cockpit-module relative py-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12 text-center" data-reveal>
           <span className="text-xs font-semibold tracking-[0.3em] text-neon-cyan uppercase">
@@ -288,106 +76,50 @@ export default function Services() {
             Escolha o tipo de <span className="text-gradient">programação</span>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-slate-400">
-            Clique em uma área (FiveM, Python, Web…) para ver o que posso criar.
-            Valores de entrada acessíveis, alinhados ao mercado — o total final fecha no WhatsApp conforme o escopo.
+            Clique em uma área (FiveM, Python, Web…) para ver o que posso criar na Loja.
+            Os 21 itens estão todos lá, com preço e prazo — aqui você navega por área e o
+            orçamento é o mesmo. Valores de entrada acessíveis, alinhados ao mercado — o total
+            final fecha no WhatsApp conforme o escopo.
           </p>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-5">
-          <div className="space-y-4 lg:col-span-3" data-reveal-group>
-            {categories.map((cat) => {
-              const isOpen = openCat === cat.id
-              const accent = accentMap[cat.accent] || accentMap.cyan
-              const selectedInCat = cat.items.filter((i) => cart.includes(i.id)).length
-
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-3" data-reveal-group>
+            {SERVICE_CATEGORIES.map((category) => {
+              const info = byCategory.get(category)
+              if (!info) return null
+              const isActive = activeCat === category
               return (
-                <div
-                  key={cat.id}
+                <button
+                  key={category}
+                  type="button"
                   data-reveal-child
-                  className={`glass neon-border overflow-hidden rounded-2xl transition-all duration-300 ${
-                    isOpen ? `ring-1 ${accent.ring}` : accent.border
+                  onClick={() => {
+                    setActiveCat(category)
+                    goToStore(category)
+                  }}
+                  aria-label={`Ver ${info.count} serviços de ${category} na Loja`}
+                  className={`glass neon-border group relative overflow-hidden rounded-2xl p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:glow-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan ${
+                    isActive ? 'ring-1 ring-neon-cyan/50 bg-neon-cyan/5' : ''
                   }`}
                 >
-                  <button
-                    type="button"
-                    onClick={() => setOpenCat(isOpen ? null : cat.id)}
-                    aria-expanded={isOpen}
-                    className="flex w-full items-center gap-4 p-5 text-left transition-colors hover:bg-white/[0.03]"
-                  >
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold tracking-wider uppercase ${accent.badge}`}>
-                          {cat.title}
-                        </span>
-                        {selectedInCat > 0 && (
-                          <span className="rounded-full bg-neon-cyan/15 px-2 py-0.5 text-[10px] font-semibold text-neon-cyan">
-                            {selectedInCat} selecionado{selectedInCat > 1 ? 's' : ''}
-                          </span>
-                        )}
-                      </div>
-                      <p className="mt-1 text-sm text-slate-400">{cat.subtitle}</p>
-                    </div>
-                    <span
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-lg transition-all ${
-                        isOpen
-                          ? 'rotate-45 border-neon-cyan bg-neon-cyan/10 text-neon-cyan'
-                          : 'border-slate-600 text-slate-400'
-                      }`}
-                      aria-hidden="true"
-                    >
-                      +
+                  <div className={`flex h-16 items-center justify-center rounded-xl bg-gradient-to-br ${info.gradient} text-white`}>
+                    <span className="icon-tile">
+                      <StoreIcon name={info.icon} className="h-9 w-9" />
                     </span>
-                  </button>
-
-                  <div
-                    className={`grid transition-all duration-300 ${
-                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                    }`}
-                  >
-                    <div className="overflow-hidden">
-                      <div className="space-y-3 border-t border-night-700 px-5 pb-5 pt-4">
-                        {cat.items.map((item) => {
-                          const isOn = cart.includes(item.id)
-                          return (
-                            <button
-                              key={item.id}
-                              type="button"
-                              onClick={() => toggleCart(item.id)}
-                              aria-pressed={isOn}
-                              className={`flex w-full items-start gap-3 rounded-xl border p-4 text-left transition-all ${
-                                isOn
-                                  ? 'border-neon-cyan/50 bg-neon-cyan/10'
-                                  : 'border-night-700 bg-night-900/40 hover:border-neon-cyan/30'
-                              }`}
-                            >
-                              <span
-                                className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-all ${
-                                  isOn
-                                    ? 'border-neon-cyan bg-neon-cyan text-night-950'
-                                    : 'border-slate-600 text-transparent'
-                                }`}
-                                aria-hidden="true"
-                              >
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="h-3 w-3">
-                                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                                </svg>
-                              </span>
-                              <div className="min-w-0 flex-1">
-                                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                                  <h4 className="font-display text-sm font-bold text-white">{item.title}</h4>
-                                  <span className="shrink-0 font-mono text-sm font-semibold text-neon-cyan">
-                                    a partir de {priceLabel(item)}
-                                  </span>
-                                </div>
-                                <p className="mt-1 text-sm leading-relaxed text-slate-400">{item.description}</p>
-                              </div>
-                            </button>
-                          )
-                        })}
-                      </div>
-                    </div>
                   </div>
-                </div>
+                  <h3 className="font-display mt-4 text-base font-bold text-white transition-colors group-hover:text-neon-cyan">
+                    {category}
+                  </h3>
+                  <p className="mt-1 text-sm text-slate-400">{SUBTITLES[category]}</p>
+                  <p className="mt-3 font-mono text-sm font-semibold text-neon-cyan">
+                    {info.count} {info.count === 1 ? 'serviço' : 'serviços'} · a partir de {formatBRL(info.minPrice)}
+                    {info.monthly ? '/mês' : ''}
+                  </p>
+                  <span className="mt-3 block text-xs font-semibold text-neon-cyan opacity-0 transition-opacity group-hover:opacity-100">
+                    Ver na Loja ↗
+                  </span>
+                </button>
               )
             })}
           </div>
@@ -416,7 +148,7 @@ export default function Services() {
               <ul className="mt-5 max-h-56 space-y-2 overflow-y-auto pr-1">
                 {selectedList.length === 0 && (
                   <li className="rounded-lg border border-dashed border-night-700 px-3 py-6 text-center text-sm text-slate-500">
-                    Abra uma categoria e marque o que precisa.
+                    Abra a Loja e marque o que precisa.
                   </li>
                 )}
                 {selectedList.map((s) => (
@@ -425,10 +157,13 @@ export default function Services() {
                     className="flex items-start justify-between gap-3 rounded-lg bg-night-800/50 px-3 py-2.5 text-sm"
                   >
                     <span className="text-slate-200">
-                      <span className="block text-[10px] uppercase tracking-wider text-slate-500">{s.categoryTitle}</span>
+                      <span className="block text-[10px] uppercase tracking-wider text-slate-500">{s.category}</span>
                       {s.title}
                     </span>
-                    <span className="shrink-0 font-mono text-neon-cyan">{priceLabel(s)}</span>
+                    <span className="shrink-0 font-mono text-neon-cyan">
+                      {formatBRL(s.priceValue)}
+                      {s.billing === 'monthly' ? '/mês' : ''}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -470,10 +205,6 @@ export default function Services() {
                       : 'cursor-not-allowed bg-night-700 text-slate-500'
                   }`}
                 >
-                  <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
-                    <path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1 2.9 1.2 3.1c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3 0-.1-.2-.2-.5-.3z" />
-                    <path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3A9.9 9.9 0 0 0 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.1 8.1 0 0 1 3.8 12c0-4.5 3.7-8.2 8.2-8.2S20.2 7.5 20.2 12s-3.7 8.2-8.2 8.2z" />
-                  </svg>
                   Enviar no WhatsApp
                 </a>
               </Magnetic>

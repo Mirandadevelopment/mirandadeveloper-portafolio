@@ -1,4 +1,13 @@
-import { useEffect, useState } from 'react'
+// Hero — Allan Miranda, Mirandadeveloper.
+// REDESIGN 3D NATALINO: o hero virou o cockpit da nave (estilo Bilal
+// Gurkan Sanli) — moldura com painéis de instrumentos laterais,
+// título gigante MIRANDA.DEV ao fundo, "WELCOME TO PRO MODE",
+// "Scroll to rotate" e leve inclinação 3D que segue o mouse
+// (desligada com movimento reduzido ou toque). Todo o conteúdo real
+// foi mantido: frases digitadas, contadores (4+ anos de código, 50+
+// scripts FiveM, 8+ anos em operações), Terminal, as duas contagens
+// natalinas, CV, WhatsApp, retrato com gorro e pisca-pisca.
+import { useEffect, useRef, useState } from 'react'
 import { useInView, prefersReducedMotion } from '../hooks/useInView.js'
 import GlitchText from './GlitchText.jsx'
 import Magnetic from './Magnetic.jsx'
@@ -7,6 +16,7 @@ import Terminal from './Terminal.jsx'
 import CountdownAnoNovo from './CountdownAnoNovo.jsx'
 import CountdownNatal from './CountdownNatal.jsx'
 import { site } from '../config/site.js'
+import { services, projects } from '../config/store.js'
 import { recordPortfolioEvent } from '../lib/supabase.js'
 
 // NATALINO — remover em janeiro: pisca-pisca do hero (estilo Bilal:
@@ -58,10 +68,37 @@ function Counter({ value, suffix }) {
   )
 }
 
-export default function Hero() {
+export default function Hero({ proMode = false, onToggleProMode }) {
   const [text, setText] = useState('')
   const [current, setCurrent] = useState(0)
   const [deleting, setDeleting] = useState(false)
+  const stageRef = useRef(null)
+
+  // Inclinação 3D do cockpit seguindo o mouse — só com ponteiro fino
+  // e sem movimento reduzido; no celular não faz nada.
+  useEffect(() => {
+    const stage = stageRef.current
+    if (!stage) return undefined
+    if (prefersReducedMotion()) return undefined
+    if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return undefined
+    const onMove = (e) => {
+      const rect = stage.getBoundingClientRect()
+      const x = (e.clientX - rect.left) / rect.width - 0.5
+      const y = (e.clientY - rect.top) / rect.height - 0.5
+      stage.style.setProperty('--tilt-x', `${(y * -4).toFixed(2)}deg`)
+      stage.style.setProperty('--tilt-y', `${(x * 6).toFixed(2)}deg`)
+    }
+    const onLeave = () => {
+      stage.style.setProperty('--tilt-x', '0deg')
+      stage.style.setProperty('--tilt-y', '0deg')
+    }
+    stage.addEventListener('mousemove', onMove)
+    stage.addEventListener('mouseleave', onLeave)
+    return () => {
+      stage.removeEventListener('mousemove', onMove)
+      stage.removeEventListener('mouseleave', onLeave)
+    }
+  }, [])
 
   useEffect(() => {
     if (prefersReducedMotion()) {
@@ -94,11 +131,14 @@ export default function Hero() {
   return (
     <section
       id="inicio"
-      className="hero-section relative flex min-h-screen items-center overflow-hidden"
+      className="cockpit-hero hero-section relative flex min-h-screen items-center overflow-hidden"
     >
       <div className="hero-atmosphere absolute inset-0 -z-10" />
       <div className="grid-overlay absolute inset-0 -z-10" />
-      <div className="hero-shell relative z-10 mx-auto w-full max-w-7xl px-6">
+      <div className="cockpit-giant" aria-hidden="true">
+        MIRANDA<span>.</span>DEV
+      </div>
+      <div className="hero-shell cockpit-stage relative z-10 mx-auto w-full max-w-7xl px-6" ref={stageRef}>
         {/* NATALINO — remover em janeiro: pisca-pisca no topo do hero. */}
         <div className="xmas-garland" aria-hidden="true">
           {Array.from({ length: GARLAND_DOTS }, (_, i) => (
@@ -113,6 +153,30 @@ export default function Hero() {
           <span className="hero-location">MAGÉ, RJ <span>—</span> BRASIL</span>
           <span className="hero-availability"><span /> DISPONÍVEL PARA PROJETOS</span>
         </div>
+
+        <div className="cockpit-panels" aria-hidden="true">
+          <div className="cockpit-panel cockpit-panel--left">
+            <span className="cockpit-panel-title">SISTEMAS // ONLINE</span>
+            <span className="cockpit-panel-row"><b>{services.length}</b> serviços no catálogo</span>
+            <span className="cockpit-panel-row"><b>{projects.length}</b> projetos entregues</span>
+            <span className="cockpit-panel-row"><b>24/7</b> suporte pós-entrega</span>
+            <span className="cockpit-panel-bar"><i style={{ width: '92%' }} /></span>
+          </div>
+          <div className="cockpit-panel cockpit-panel--right">
+            <span className="cockpit-panel-title">BIO // PILOTO</span>
+            <span className="cockpit-panel-row"><b>ALLAN</b> Miranda</span>
+            <span className="cockpit-panel-row"><b>ADS</b> Unicesumar</span>
+            <span className="cockpit-panel-row"><b>OPS</b> Petrobras · Sodexo</span>
+            <span className="cockpit-panel-bar"><i style={{ width: '78%' }} /></span>
+          </div>
+        </div>
+
+        <p className="cockpit-welcome" aria-hidden="true">
+          {proMode ? '✦ WELCOME TO PRO MODE — NATAL EDITION ✦' : 'WELCOME TO PRO MODE'}
+          <button type="button" onClick={onToggleProMode} className="cockpit-pro-btn">
+            {proMode ? 'PRO MODE: ON — clique para desligar' : 'PRO MODE: OFF — clique para ligar'}
+          </button>
+        </p>
 
         <div className="hero-layout">
           <div className="hero-copy">
@@ -136,8 +200,8 @@ export default function Hero() {
 
             <div className="hero-actions">
               <Magnetic>
-                <a href="#servicos" className="hero-primary-action">
-                  Vamos construir <span aria-hidden="true">↗</span>
+                <a href="#loja" className="hero-primary-action">
+                  Explorar a loja <span aria-hidden="true">↗</span>
                 </a>
               </Magnetic>
               <Magnetic>
@@ -210,7 +274,7 @@ export default function Hero() {
             ))}
           </div>
           <a href="#sobre" className="hero-scroll">
-            <span>SCROLL PARA EXPLORAR</span>
+            <span>SCROLL PARA EXPLORAR — GIRE PARA ROTACIONAR</span>
             <span className="hero-scroll-icon" aria-hidden="true">↓</span>
           </a>
           <span className="hero-edition">PORTFÓLIO DIGITAL <span>© 2026</span></span>

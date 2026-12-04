@@ -21,6 +21,7 @@ export default function CountdownAnoNovo() {
       ariaLabel="Contagem regressiva para o Ano Novo"
       srTarget="o Ano Novo"
       doneText={(year) => `Feliz ${year}! Que venha um ano de muitos projetos.`}
+      title="Contagem regressiva para o Ano Novo"
     />
   )
 }

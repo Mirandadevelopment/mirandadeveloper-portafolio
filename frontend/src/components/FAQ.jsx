@@ -31,7 +31,7 @@ export default function FAQ() {
   const [open, setOpen] = useState(null)
 
   return (
-    <section id="faq" className="relative py-24">
+    <section id="faq" className="cockpit-module relative py-24">
       <div className="mx-auto max-w-3xl px-6">
         <div className="mb-12 text-center" data-reveal>
           <span className="text-xs font-semibold tracking-[0.3em] text-emerald-400 uppercase">FAQ</span>

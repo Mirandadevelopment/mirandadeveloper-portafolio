@@ -1,9 +1,17 @@
+// About — Allan Miranda, Mirandadeveloper.
+// REDESIGN 3D NATALINO: o Sobre virou o "Dossiê do piloto" — uma só
+// biografia, sem repetir o que o Hero, a Trajetória e o Sistema já
+// dizem. Textos, pilares, botões de CV e WhatsApp e o cartão de
+// terminal são os mesmos de antes, palavra por palavra; o que mudou
+// é a forma: os 3 pilares agora são ícones interativos (IconTile)
+// que levam para a seção relacionada quando clicados.
 import { site } from '../config/site.js'
 import { recordPortfolioEvent } from '../lib/supabase.js'
 
 export default function About() {
   const pillars = [
     {
+      href: '#trajetoria',
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-9 w-9 text-neon-cyan">
           <path strokeLinecap="round" strokeLinejoin="round" d="M12 15l-2.5 1.6 1-2.9L8 11.5h3l1-2.9 1 2.9h3l-2.5 2.2 1 2.9L12 15z" />
@@ -14,6 +22,7 @@ export default function About() {
       text: 'Experiência real em controle de materiais, almoxarifado e logística para Petrobras e Sodexo — disciplina de inventário aplicada a sistemas.',
     },
     {
+      href: '#trajetoria',
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-9 w-9 text-neon-purple">
           <path strokeLinecap="round" strokeLinejoin="round" d="M12 3 1.8 8.5 12 14l8.4-4.5V17h1.7v-8L12 3z" />
@@ -24,6 +33,7 @@ export default function About() {
       text: 'Graduando em Análise e Desenvolvimento de Sistemas (Unicesumar). Teoria de software aplicada diariamente em projetos reais.',
     },
     {
+      href: '#loja',
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-9 w-9 text-neon-blue">
           <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 15.5 14 12l3.5 3.5" />
@@ -37,13 +47,16 @@ export default function About() {
   ]
 
   return (
-    <section id="sobre" className="relative py-24">
+    <section id="sobre" className="cockpit-module relative py-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-14 text-center" data-reveal>
-          <span className="text-xs font-semibold tracking-[0.3em] text-neon-purple uppercase">Sobre mim</span>
+          <span className="text-xs font-semibold tracking-[0.3em] text-neon-purple uppercase">Sobre mim · Dossiê do piloto</span>
           <h2 className="font-display mt-3 text-3xl font-bold text-white sm:text-5xl">
             Código com <span className="text-gradient">experiência real</span>
           </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-slate-400">
+            Uma biografia, um lugar só. Toque num pilar para ir até a seção que prova cada ponto.
+          </p>
         </div>
 
         <div className="grid items-center gap-12 lg:grid-cols-2">
@@ -109,15 +122,21 @@ export default function About() {
 
         <div className="mt-16 grid gap-6 sm:grid-cols-3" data-reveal-group>
           {pillars.map((p) => (
-            <div
+            <a
               key={p.title}
+              href={p.href}
               data-reveal-child
-              className="glass neon-border group rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:glow-purple"
+              className="glass neon-border group block rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:glow-purple focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan"
             >
-              <div className="transition-transform duration-300 group-hover:scale-110">{p.icon}</div>
+              <span className="icon-tile icon-tile--lg" aria-hidden="true">
+                {p.icon}
+              </span>
               <h3 className="font-display mt-4 text-lg font-bold text-white">{p.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-400">{p.text}</p>
-            </div>
+              <span className="mt-4 block text-xs font-semibold text-neon-cyan opacity-0 transition-opacity group-hover:opacity-100">
+                Ver na prática ↗
+              </span>
+            </a>
           ))}
         </div>
       </div>
