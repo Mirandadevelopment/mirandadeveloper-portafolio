@@ -11,6 +11,44 @@ ordenação, favoritos e carrinho ÚNICO de orçamento (Loja + Serviços),
 com os preços reais publicados no site. Autoria: Allan Miranda —
 Mirandadeveloper.
 
+### Visual
+
+Camada visual "programador nível hard", só CSS e micro-interações
+(sem dependências novas): grade de código fixa no fundo do site,
+faixa de scan sutil, terminal animado no hero (digita comandos e
+mostra as contagens reais do catálogo), ícones da loja com
+flutuação, anel giratório e glow no hover, cards com entrada
+escalonada e brilho que atravessa no hover, botões com shine,
+carrinho com anel pulsante e badge com "pop". Tudo em
+`frontend/src/index.css` (seção "VISUAL IMPACTANTE") e no
+componente `frontend/src/components/Terminal.jsx`. Respeita
+`prefers-reduced-motion` e não muda nenhum preço, texto ou dado.
+
+#### Natalino (temporário — remover em janeiro)
+
+Camada de Natal + Ano Novo sobre o visual cyberpunk (estilo Bilal
+Gurkan Sanli: grafo de nós, partículas, cockpit): paleta verde e
+vermelho neon + dourado, neve e poeira dourada caindo no fundo (com
+botão "Neve: ligada/desligada" no canto inferior esquerdo),
+pisca-pisca no topo do hero, gorro de Papai Noel no retrato (só
+CSS), contagens regressivas ao vivo para o Natal (25/12) e para o
+próximo Ano Novo no hero e no terminal, selo "Feliz Natal" na loja
+e borda dourada nos cards em destaque. As contagens usam sempre o
+próximo evento (Natal 25/12 do ano atual, Ano Novo 1º de janeiro
+seguinte), calculadas da data atual — nada inventado; depois que o
+evento passa, cada uma mostra "Feliz Natal!" / "Feliz {ano}!".
+
+Para remover em janeiro, sem refazer o site: apagar a seção
+"NATALINO" de `frontend/src/index.css` (e as duas linhas NATALINO
+do `@theme`/fundo do `body`), apagar
+`frontend/src/components/Snowfall.jsx`,
+`frontend/src/components/Countdown.jsx`,
+`frontend/src/components/CountdownNatal.jsx` e
+`frontend/src/components/CountdownAnoNovo.jsx`, e apagar as
+marcas comentadas "NATALINO" em `App.jsx`, `Hero.jsx`,
+`Terminal.jsx`, `Store.jsx`, `StoreCard.jsx`, `Navbar.jsx` e
+`Footer.jsx`. Tudo está marcado com o comentário `NATALINO`.
+
 ## Stack
 
 - **Frontend:** Vite + React + Tailwind CSS v4 + GSAP (ScrollTrigger)
