@@ -31,7 +31,7 @@ export default function Process() {
   const [open, setOpen] = useState(null)
 
   return (
-    <section id="processo" className="relative py-24">
+    <section id="processo" className="cockpit-module relative py-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-14 text-center" data-reveal>
           <span className="text-xs font-semibold tracking-[0.3em] text-neon-cyan uppercase">Como contratamos</span>
@@ -57,7 +57,7 @@ export default function Process() {
                   isOpen ? 'ring-1 ring-neon-cyan/50 bg-neon-cyan/5' : ''
                 }`}
               >
-                <div className="font-display text-4xl font-extrabold text-gradient opacity-80">{s.n}</div>
+                <div className="icon-tile icon-tile--num font-display text-4xl font-extrabold text-gradient opacity-80">{s.n}</div>
                 <h3 className="font-display mt-3 text-lg font-bold text-white group-hover:text-neon-cyan">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-400">{s.text}</p>
                 <div

@@ -3,7 +3,7 @@
 // (destaques, menor preço, maior preço, nome), favoritos, contador de
 // resultados e cards estilo produto. Todos os preços são os reais do site
 // (store.js); projetos não têm preço — têm link para o GitHub.
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { catalog, services, projects, STORE_AUTHOR, SERVICE_CATEGORIES } from '../config/store.js'
 import { useQuote } from '../store/QuoteContext.jsx'
 import StoreCard from './StoreCard.jsx'
@@ -23,6 +23,19 @@ export default function Store() {
   const [sort, setSort] = useState('destaques')
   const [detail, setDetail] = useState(null)
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false)
+
+  // Atalho de Serviços (#servicos): uma categoria clicada lá filtra a
+  // Loja aqui, sem duplicar os 21 itens em duas telas.
+  useEffect(() => {
+    const onFilter = (e) => {
+      const detail = e.detail || {}
+      if (detail.group) setGroup(detail.group)
+      if (detail.category) setCategory(detail.category)
+      setShowFavoritesOnly(false)
+    }
+    window.addEventListener('md:store-filter', onFilter)
+    return () => window.removeEventListener('md:store-filter', onFilter)
+  }, [])
 
   const categories = useMemo(() => {
     if (group === 'servicos') return ['Todas', ...SERVICE_CATEGORIES]
@@ -55,7 +68,7 @@ export default function Store() {
   }
 
   return (
-    <section id="loja" className="relative scroll-mt-24 py-24" aria-labelledby="loja-title">
+    <section id="loja" className="cockpit-module relative scroll-mt-24 py-24" aria-labelledby="loja-title">
       <div className="mx-auto max-w-6xl px-6">
         <div data-reveal className="mb-10 text-center">
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-neon-cyan">Loja</p>

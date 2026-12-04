@@ -86,7 +86,7 @@ function SkillCard({ group, open, onToggle }) {
     >
       <h3 className="font-display flex items-center justify-between gap-2 text-base font-bold text-white">
         <span className="flex items-center gap-2">
-          <span className={`h-2.5 w-2.5 rounded-full bg-gradient-to-r ${group.color}`} />
+          <span className="icon-tile icon-tile--sm" aria-hidden="true"><span className={`h-2.5 w-2.5 rounded-full bg-gradient-to-r ${group.color}`} /></span>
           {group.title}
         </span>
         <span
@@ -141,7 +141,7 @@ export default function Skills() {
   const [openTitle, setOpenTitle] = useState(null)
 
   return (
-    <section id="habilidades" className="relative py-24">
+    <section id="habilidades" className="cockpit-module relative py-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-14 text-center">
           <span className="text-xs font-semibold tracking-[0.3em] text-neon-cyan uppercase">Habilidades</span>

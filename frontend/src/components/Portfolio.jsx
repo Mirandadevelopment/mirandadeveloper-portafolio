@@ -150,7 +150,7 @@ export default function Portfolio() {
     .slice(0, 3)
 
   return (
-    <section id="projetos" className="relative py-24">
+    <section id="projetos" className="cockpit-module relative py-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12 text-center" data-reveal>
           <span className="text-xs font-semibold tracking-[0.3em] text-neon-purple uppercase">Portfólio</span>
@@ -201,7 +201,7 @@ export default function Portfolio() {
               key={c}
               onClick={() => setFilter(c)}
               aria-pressed={filter === c}
-              className={`rounded-full px-5 py-2 text-sm font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-neon-cyan ${
+              className={`cockpit-node rounded-full px-5 py-2 text-sm font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-neon-cyan ${
                 filter === c
                   ? 'bg-gradient-to-r from-neon-cyan to-neon-purple text-night-950 shadow-lg shadow-neon-purple/30'
                   : 'glass text-slate-300 hover:text-neon-cyan hover:glow-cyan'

@@ -25,7 +25,7 @@ function remaining(getTarget) {
   }
 }
 
-export default function Countdown({ getTarget, ariaLabel, srTarget, doneText, modifier = '' }) {
+export default function Countdown({ getTarget, ariaLabel, srTarget, doneText, modifier = '', title = '' }) {
   const [left, setLeft] = useState(() => remaining(getTarget))
 
   useEffect(() => {
@@ -43,6 +43,7 @@ export default function Countdown({ getTarget, ariaLabel, srTarget, doneText, mo
 
   return (
     <div className={`countdown-ano-novo ${modifier}`} role="timer" aria-label={ariaLabel}>
+      {title ? <p className="countdown-ano-novo-title">{title}</p> : null}
       <p className="countdown-ano-novo-cmd" aria-hidden="true">
         <span className="countdown-ano-novo-prompt">&gt; countdown</span> --to {iso}
       </p>
