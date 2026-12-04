@@ -1,3 +1,4 @@
+// App — Allan Miranda, Mirandadeveloper.
 import { useEffect } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -25,6 +26,9 @@ import Testimonials from './components/Testimonials.jsx'
 import Feedback from './components/Feedback.jsx'
 import CodeDivider from './components/CodeDivider.jsx'
 import Contact from './components/Contact.jsx'
+import { QuoteProvider } from './store/QuoteContext.jsx'
+import Store from './components/Store.jsx'
+import QuoteCart from './components/QuoteCart.jsx'
 import Footer from './components/Footer.jsx'
 import { recordPortfolioEvent } from './lib/supabase.js'
 
@@ -140,6 +144,7 @@ export default function App() {
   }, [])
 
   return (
+    <QuoteProvider>
     <div className="relative min-h-screen">
       <a
         href="#conteudo"
@@ -162,6 +167,7 @@ export default function App() {
         <Skills />
         <CodeDivider label="módulo: projetos" />
         <Portfolio />
+        <Store />
         <CodeDivider label="módulo: orçamento" />
         <Services />
         <Process />
@@ -177,5 +183,7 @@ export default function App() {
       <BackToTop />
       <FloatingWhatsApp />
     </div>
+      <QuoteCart />
+    </QuoteProvider>
   )
 }

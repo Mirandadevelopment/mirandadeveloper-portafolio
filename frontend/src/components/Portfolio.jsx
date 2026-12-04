@@ -1,13 +1,18 @@
+// Portfólio — Allan Miranda, Mirandadeveloper.
 import { useEffect, useState } from 'react'
 import { site } from '../config/site.js'
 import LikeDislike from './LikeDislike.jsx'
 import { fetchPublicPortfolioStats, recordPortfolioEvent } from '../lib/supabase.js'
+import StoreDetail from './StoreDetail.jsx'
+import { projects as storeProjects } from '../config/store.js'
+import { useQuote } from '../store/QuoteContext.jsx'
 
 const categories = ['Todos', 'FiveM', 'Bots/Automação', 'Full Stack']
 
 const projects = [
   {
     id: 1,
+    storeId: 'proj-apex',
     title: 'Apex Nexus V3',
     category: 'Bots/Automação',
     repo: 'https://github.com/Mirandadevelopment/discord-bot-professional-v3',
@@ -24,6 +29,7 @@ const projects = [
   },
   {
     id: 2,
+    storeId: 'proj-fivem',
     title: 'Frameworks & Scripts FiveM',
     category: 'FiveM',
     repo: 'https://github.com/Mirandadevelopment/complexodamare.fivem-hypnonema',
@@ -41,6 +47,7 @@ const projects = [
   },
   {
     id: 3,
+    storeId: 'proj-nexus',
     title: 'NEXUS Optimizer',
     category: 'Full Stack',
     repo: 'https://github.com/Mirandadevelopment/NEXUS-Optimizer',
@@ -58,6 +65,7 @@ const projects = [
   },
   {
     id: 4,
+    storeId: 'proj-miranda',
     title: 'Portfolio Miranda',
     category: 'Full Stack',
     repo: 'https://github.com/Mirandadevelopment/portfolio-miranda',
@@ -75,6 +83,7 @@ const projects = [
   },
   {
     id: 5,
+    storeId: 'proj-discordia',
     title: 'Discord IA',
     category: 'Bots/Automação',
     repo: 'https://github.com/Mirandadevelopment/Discord-IA',
@@ -93,6 +102,7 @@ const projects = [
   },
   {
     id: 6,
+    storeId: 'proj-jarvis',
     title: 'Discord Bot Professional',
     category: 'Bots/Automação',
     repo: 'https://github.com/Mirandadevelopment/bot-discord-jarvis',
@@ -120,6 +130,8 @@ function GithubIcon({ className }) {
 
 export default function Portfolio() {
   const [filter, setFilter] = useState('Todos')
+  const [detail, setDetail] = useState(null)
+  const { cart, favorites, toggleCart, toggleFavorite, sendQuote } = useQuote()
   const [stats, setStats] = useState({ site: {}, projects: [] })
   const visible = filter === 'Todos' ? projects : projects.filter((p) => p.category === filter)
 
@@ -249,7 +261,14 @@ export default function Portfolio() {
                   </span>
                 </div>
               </a>
-              <div className="flex items-center justify-between border-t border-night-800 bg-night-900/30 px-6 py-3">
+              <div className="flex items-center justify-between gap-2 border-t border-night-800 bg-night-900/30 px-6 py-3">
+                <button
+                  type="button"
+                  onClick={() => setDetail(storeProjects.find((s) => s.id === p.storeId) || storeProjects[0])}
+                  className="rounded-lg border border-neon-cyan/40 px-3 py-1.5 text-xs font-semibold text-neon-cyan transition-colors hover:bg-neon-cyan/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan"
+                >
+                  Ver detalhes
+                </button>
                 <LikeDislike id={`proj-${p.id}`} />
                 <span className="font-mono text-[10px] text-slate-600">{p.category.split('/')[0]}</span>
               </div>
@@ -257,6 +276,17 @@ export default function Portfolio() {
           ))}
         </div>
       </div>
+      {detail && (
+        <StoreDetail
+          item={detail}
+          inCart={cart.includes(detail.id)}
+          isFavorite={favorites.includes(detail.id)}
+          onClose={() => setDetail(null)}
+          onToggleCart={() => toggleCart(detail.id)}
+          onToggleFavorite={() => toggleFavorite(detail.id)}
+          onRequestQuote={sendQuote}
+        />
+      )}
     </section>
   )
 }
