@@ -1,4 +1,6 @@
-import { useState } from 'react'
+// Contato — Allan Miranda, Mirandadeveloper.
+import { useEffect, useState } from 'react'
+import { useQuote } from '../store/QuoteContext.jsx'
 import { site } from '../config/site.js'
 
 const socials = [
@@ -58,6 +60,15 @@ export default function Contact() {
   const [status, setStatus] = useState('idle')
   const [mailto, setMailto] = useState('')
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
+  const { draft, consumeDraft } = useQuote()
+
+  // Rascunho do carrinho ÚNICO (Loja + Serviços): o formulário já chega
+  // preenchido com o pedido de orçamento.
+  useEffect(() => {
+    if (!draft) return
+    setForm((prev) => ({ ...prev, subject: draft.subject, message: draft.message }))
+    consumeDraft()
+  }, [draft, consumeDraft])
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
@@ -86,7 +97,7 @@ export default function Contact() {
             Vamos <span className="text-gradient">conversar?</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-slate-400">
-            Prefere montar o orçamento na seção Serviços e enviar pelo WhatsApp, ou prefere o formulário abaixo.
+            Prefere montar o orçamento na Loja ou em Serviços e enviar pelo WhatsApp, ou prefere o formulário abaixo.
           </p>
         </div>
 
