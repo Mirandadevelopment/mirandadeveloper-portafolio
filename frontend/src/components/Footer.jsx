@@ -18,7 +18,7 @@ const nav = [
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-night-700 py-10">
+    <footer className="site-footer relative border-t border-night-700 py-10">
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           <div className="font-display text-sm font-bold tracking-wide text-white sm:text-base">
@@ -43,7 +43,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={s.name}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-night-700 text-slate-400 transition-all duration-200 hover:border-neon-cyan/50 hover:text-neon-cyan hover:glow-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan"
+                  className="social-pop flex h-10 w-10 items-center justify-center rounded-full border border-night-700 text-slate-400 transition-all duration-200 hover:border-neon-cyan/50 hover:text-neon-cyan hover:glow-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan"
                 >
                   <svg viewBox="0 0 24 24" fill="currentColor" className="h-4.5 w-4.5" aria-hidden="true">
                     <path d={s.d} />
@@ -60,6 +60,8 @@ export default function Footer() {
             voltar ao topo &uarr;
           </a>
         </div>
+        {/* NATALINO — remover em janeiro. */}
+        <p className="xmas-footer">✦ Feliz Natal e um próspero {new Date().getFullYear() + 1} ✦</p>
       </div>
     </footer>
   )

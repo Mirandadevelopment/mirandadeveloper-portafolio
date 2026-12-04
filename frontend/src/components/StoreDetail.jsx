@@ -43,10 +43,12 @@ export default function StoreDetail({ item, inCart, isFavorite, onClose, onToggl
     <div className="fixed inset-0 z-[80] flex items-end justify-center p-0 sm:items-center sm:p-6" role="presentation" onClick={onClose}>
       <div className="absolute inset-0 bg-night-950/85 backdrop-blur-sm" aria-hidden="true" />
       <div role="dialog" aria-modal="true" aria-labelledby="store-detail-title"
-        className="glass neon-border relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl bg-night-900/95 p-6 shadow-2xl shadow-black/60 sm:rounded-2xl sm:p-8"
+        className="modal-pop glass neon-border relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl bg-night-900/95 p-6 shadow-2xl shadow-black/60 sm:rounded-2xl sm:p-8"
         onClick={(e) => e.stopPropagation()}>
-        <div className={`flex h-32 items-center justify-center rounded-xl bg-gradient-to-br ${item.gradient} text-white`}>
-          <StoreIcon name={item.icon} className="h-14 w-14" />
+        <div className={`store-detail-hero flex h-32 items-center justify-center rounded-xl bg-gradient-to-br ${item.gradient} text-white`}>
+          <span className="icon-tile">
+            <StoreIcon name={item.icon} className="h-14 w-14" />
+          </span>
         </div>
         <div className="mt-6 flex items-start justify-between gap-4">
           <div>
@@ -116,7 +118,7 @@ export default function StoreDetail({ item, inCart, isFavorite, onClose, onToggl
 
         <div className="mt-6 flex flex-wrap gap-3">
           <button type="button" onClick={handleRequestQuote}
-            className="flex-1 rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-6 py-3.5 font-semibold text-night-950 transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+            className="btn-shine flex-1 rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-6 py-3.5 font-semibold text-night-950 transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
             Pedir orçamento deste item
           </button>
           <button type="button" onClick={onToggleCart} aria-pressed={inCart}

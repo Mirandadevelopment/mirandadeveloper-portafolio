@@ -7,6 +7,8 @@ import { prefersReducedMotion } from './hooks/useInView.js'
 import CustomCursor from './components/CustomCursor.jsx'
 import ParticleBackground from './components/ParticleBackground.jsx'
 import CodeRain from './components/CodeRain.jsx'
+// NATALINO — remover em janeiro: neve + poeira dourada (Snowfall.jsx).
+import Snowfall from './components/Snowfall.jsx'
 import ScrollProgress from './components/ScrollProgress.jsx'
 import BackToTop from './components/BackToTop.jsx'
 import FloatingWhatsApp from './components/FloatingWhatsApp.jsx'
@@ -156,9 +158,13 @@ export default function App() {
       <ScrollProgress />
       <ClickBurst />
       <div className="scanlines" aria-hidden="true" />
+      <div className="site-grid-bg" aria-hidden="true" />
+      <div className="scan-band" aria-hidden="true" />
       <CustomCursor />
       <ParticleBackground />
       <CodeRain global opacity={0.1} speed={0.85} />
+      {/* NATALINO — remover em janeiro. */}
+      <Snowfall />
       <Navbar />
       <main id="conteudo" className="relative z-10">
         <Hero />

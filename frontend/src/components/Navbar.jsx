@@ -62,7 +62,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`site-header fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+      className={`site-header xmas-nav fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled ? 'glass shadow-lg shadow-black/40' : 'bg-transparent'
       }`}
     >
@@ -98,7 +98,7 @@ export default function Navbar() {
 
         <a
           href="#servicos"
-          className="hidden rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-5 py-2.5 text-sm font-semibold text-night-950 transition-transform duration-200 hover:scale-105 focus-visible:ring-2 focus-visible:ring-neon-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-night-950 lg:inline-flex"
+          className="btn-shine hidden rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-5 py-2.5 text-sm font-semibold text-night-950 transition-transform duration-200 hover:scale-105 focus-visible:ring-2 focus-visible:ring-neon-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-night-950 lg:inline-flex"
         >
           Iniciar missão
         </a>

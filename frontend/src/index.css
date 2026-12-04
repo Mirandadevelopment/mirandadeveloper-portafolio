@@ -10,6 +10,10 @@
   --color-neon-blue: #5aa8ff;
   --color-reactor-red: #ff718e;
   --color-reactor-gold: #ffc878;
+  /* NATALINO (temporário — remover em janeiro): verde/vermelho neon + dourado. */
+  --color-xmas-red: #ff5d73;
+  --color-xmas-green: #4ade80;
+  --color-xmas-gold: #ffd166;
   --font-display: "Archivo", sans-serif;
   --font-body: "Space Grotesk", sans-serif;
 }
@@ -21,7 +25,11 @@ html {
 
 body {
   background:
-    radial-gradient(circle at 50% -20%, rgba(90, 168, 255, 0.12), transparent 34rem),
+    /* NATALINO — remover em janeiro: brilhos vermelho/verde nas bordas. */
+    radial-gradient(circle at 8% -10%, rgba(255, 93, 115, 0.10), transparent 26rem),
+    radial-gradient(circle at 92% 108%, rgba(74, 222, 128, 0.08), transparent 26rem),
+    radial-gradient(circle at 50% -20%, rgba(90, 168, 255, 0.14), transparent 34rem),
+    radial-gradient(ellipse 80% 50% at 50% 110%, rgba(156, 131, 255, 0.07), transparent 60%),
     #070b14;
   color: #e2e8f0;
   font-family: var(--font-body);
@@ -1103,5 +1111,616 @@ section[id] {
 
   .hero-visual {
     width: 56vw;
+  }
+}
+
+/* ============================================================
+   VISUAL IMPACTANTE — Allan Miranda, Mirandadeveloper (2026-12-04)
+   Camada "programador nível hard": grade de código no fundo,
+   faixa de scan, terminal, glow neon e micro-interações nos
+   ícones e botões. Só visual: nenhum texto, preço, dado ou
+   estrutura muda aqui. Tudo respeita prefers-reduced-motion
+   (bloco no fim desta seção) e só anima hover em ponteiro fino.
+   ============================================================ */
+
+/* --- Fundo global: grade de código fixa, suave nas bordas --- */
+.site-grid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(90, 168, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(90, 168, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(rgba(156, 131, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(156, 131, 255, 0.03) 1px, transparent 1px);
+  background-size: 44px 44px, 44px 44px, 220px 220px, 220px 220px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 100%);
+}
+
+/* --- Faixa de scan lenta descendo a tela (bem sutil) --- */
+.scan-band {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 140px;
+  z-index: 35;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(120, 229, 255, 0.05), transparent);
+  animation: scan-band-move 9s linear infinite;
+}
+@keyframes scan-band-move {
+  from { transform: translateY(-140px); }
+  to { transform: translateY(110vh); }
+}
+
+/* --- Brilho que atravessa o botão no hover --- */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.32) 50%, transparent 60%);
+  transform: translateX(-130%);
+  transition: transform 0.6s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-shine:hover::after {
+    transform: translateX(130%);
+  }
+}
+
+/* --- Cards da loja: entrada escalonada + glow no hover --- */
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(22px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.store-card {
+  animation: card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--stagger, 0ms);
+}
+.store-card-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 42%, rgba(120, 229, 255, 0.09) 50%, transparent 58%);
+  transform: translateX(-130%);
+  opacity: 0;
+  transition: transform 0.7s ease, opacity 0.4s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .store-card:hover {
+    border-color: rgba(120, 229, 255, 0.45);
+    box-shadow:
+      0 24px 54px rgba(0, 0, 0, 0.45),
+      0 0 0 1px rgba(120, 229, 255, 0.12),
+      0 0 32px rgba(90, 168, 255, 0.18);
+  }
+  .store-card:hover .store-card-sheen {
+    opacity: 1;
+    transform: translateX(130%);
+  }
+}
+
+/* --- Linha "terminal" acima da busca da loja --- */
+.store-term {
+  margin-bottom: 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: #7588a3;
+}
+.store-term-prompt {
+  color: #78e5ff;
+}
+
+/* --- Ícones animados: flutuação suave + anel giratório no hover --- */
+@keyframes icon-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.icon-tile {
+  position: relative;
+  display: inline-flex;
+  isolation: isolate;
+  animation: icon-float 5.5s ease-in-out infinite;
+}
+.icon-tile::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  z-index: 0;
+  border-radius: 9999px;
+  background: conic-gradient(from 0deg, transparent 0 70%, rgba(120, 229, 255, 0.55) 82%, rgba(156, 131, 255, 0.55) 92%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  animation: spin-slow 3.5s linear infinite;
+  -webkit-mask: radial-gradient(circle, transparent 58%, #000 60%);
+  mask: radial-gradient(circle, transparent 58%, #000 60%);
+  pointer-events: none;
+}
+.store-icon {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 0 10px rgba(120, 229, 255, 0.25));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .store-card:hover .icon-tile::before,
+  .store-detail-hero:hover .icon-tile::before {
+    opacity: 1;
+  }
+  .store-card:hover .store-icon,
+  .store-detail-hero:hover .store-icon {
+    transform: translateY(-4px) scale(1.14) rotate(-3deg);
+    filter: drop-shadow(0 0 16px rgba(120, 229, 255, 0.55));
+  }
+}
+
+/* --- Coração de favorito: "pop" ao trocar de estado --- */
+@keyframes fav-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.45) rotate(-8deg); }
+  70% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+.fav-pop {
+  animation: fav-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --- Terminal do hero --- */
+.terminal-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(120, 229, 255, 0.18);
+  border-radius: 0.9rem;
+  background: linear-gradient(180deg, rgba(11, 18, 32, 0.92), rgba(7, 11, 20, 0.88));
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35), inset 0 0 30px rgba(90, 168, 255, 0.04);
+  backdrop-filter: blur(12px);
+  text-align: left;
+}
+.terminal-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(120, 229, 255, 0.02) 0 1px, transparent 1px 3px);
+}
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid rgba(120, 229, 255, 0.1);
+}
+.terminal-dot {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 9999px;
+}
+.terminal-bar-title {
+  margin-left: 0.35rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: #7588a3;
+  text-transform: uppercase;
+}
+.terminal-body {
+  min-height: 7.6rem;
+  padding: 0.9rem 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  line-height: 1.75;
+}
+.terminal-cmd {
+  color: #dff8ff;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.terminal-cmd::before {
+  content: "$ ";
+  color: #78e5ff;
+}
+.terminal-out {
+  color: #8c9bb1;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.terminal-ok {
+  color: #80e9c2;
+}
+.terminal-caret::after {
+  content: "▋";
+  color: #78e5ff;
+  animation: caret-blink 0.8s step-end infinite;
+}
+
+/* --- Modal da loja: entrada com pop suave --- */
+@keyframes modal-pop {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-pop {
+  animation: modal-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* --- Carrinho flutuante: anel pulsante + badge com pop + gaveta --- */
+@keyframes cart-ring {
+  0% { transform: scale(0.9); opacity: 0.9; }
+  70% { transform: scale(1.35); opacity: 0; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+.cart-fab--has-items::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid rgba(120, 229, 255, 0.55);
+  animation: cart-ring 2.2s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes badge-pop {
+  0% { transform: scale(0.4); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+.cart-badge-pop {
+  animation: badge-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes drawer-in {
+  from { transform: translateX(48px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.cart-drawer {
+  animation: drawer-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.cart-item {
+  animation: card-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--stagger, 0ms);
+}
+
+/* --- WhatsApp flutuante: anel no hover + ícone que balança --- */
+.wa-fab svg {
+  transition: transform 0.3s ease;
+}
+.wa-fab::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 9999px;
+  border: 2px solid rgba(52, 211, 153, 0.4);
+  animation: cart-ring 2.6s ease-out infinite;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .wa-fab:hover::before {
+    opacity: 1;
+  }
+  .wa-fab:hover svg {
+    transform: rotate(-8deg) scale(1.12);
+  }
+}
+
+/* --- Navbar: marca com brilho no hover --- */
+@media (hover: hover) and (pointer: fine) {
+  .site-brand:hover .reactor-core {
+    box-shadow: 0 0 18px rgba(120, 229, 255, 0.9), inset 0 0 8px rgba(120, 229, 255, 0.9);
+  }
+}
+
+/* --- Rodapé: filete neon no topo + ícones sociais com lift --- */
+.site-footer {
+  position: relative;
+}
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(120, 229, 255, 0.6), rgba(156, 131, 255, 0.6), transparent);
+}
+.social-pop svg {
+  transition: transform 0.25s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .social-pop:hover {
+    transform: translateY(-3px) scale(1.06);
+  }
+  .social-pop:hover svg {
+    transform: scale(1.12);
+  }
+}
+
+/* --- Movimento reduzido: desliga tudo que é novo aqui --- */
+@media (prefers-reduced-motion: reduce) {
+  .scan-band {
+    display: none;
+  }
+  .icon-tile,
+  .store-card,
+  .modal-pop,
+  .cart-drawer,
+  .cart-item,
+  .fav-pop,
+  .cart-badge-pop,
+  .cart-fab--has-items::after,
+  .wa-fab::before {
+    animation: none !important;
+  }
+  .terminal-caret::after {
+    display: none;
+  }
+}
+
+/* ============================================================
+   NATALINO — Allan Miranda, Mirandadeveloper (2026-12-04)
+   Camada TEMPORÁRIA de Natal + Ano Novo sobre o visual cyberpunk
+   (estilo Bilal Gurkan Sanli: grafo de nós, partículas, cockpit).
+   Paleta festiva: verde e vermelho neon + dourado sobre o fundo
+   escuro. Só visual: nenhum texto, preço, dado ou estrutura muda.
+   PARA REMOVER EM JANEIRO: apagar esta seção, as duas linhas
+   "NATALINO" do body/@theme acima, os componentes
+   Snowfall.jsx, Countdown.jsx, CountdownNatal.jsx e
+   CountdownAnoNovo.jsx, e as marcas "NATALINO"
+   em App.jsx, Hero.jsx, Terminal.jsx, Store.jsx, StoreCard.jsx,
+   Navbar.jsx e Footer.jsx (cada uma está comentada).
+   Tudo aqui respeita prefers-reduced-motion (bloco no fim).
+   ============================================================ */
+
+/* --- Neve: canvas fixo atrás do conteúdo, na frente do fundo --- */
+.snow-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* --- Pisca-pisca do hero: lâmpadas em sequência, curva de varal --- */
+.xmas-garland {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0.25rem 0.25rem 0;
+  pointer-events: none;
+}
+.xmas-garland span {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  margin-top: var(--sag, 0px);
+  border-radius: 9999px;
+  background: #ff5d73;
+  box-shadow: 0 0 10px currentColor;
+  animation: xmas-twinkle 1.6s ease-in-out infinite;
+}
+.xmas-garland span:nth-child(4n + 2) {
+  background: #4ade80;
+  color: #4ade80;
+  animation-delay: 0.4s;
+}
+.xmas-garland span:nth-child(4n + 3) {
+  background: #ffd166;
+  color: #ffd166;
+  animation-delay: 0.8s;
+}
+.xmas-garland span:nth-child(4n + 4) {
+  background: #78e5ff;
+  color: #78e5ff;
+  animation-delay: 1.2s;
+}
+.xmas-garland span:nth-child(4n + 1) {
+  color: #ff5d73;
+}
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.25; transform: scale(0.75); }
+}
+
+/* --- Gorro de Papai Noel no retrato do hero (só CSS) --- */
+.santa-hat {
+  position: absolute;
+  top: 1%;
+  right: 9%;
+  z-index: 3;
+  width: 64px;
+  height: 46px;
+  transform: rotate(14deg);
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+}
+.santa-hat::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #ff5d73, #d61f3d 70%);
+  clip-path: polygon(0 100%, 100% 100%, 62% 0%);
+  border-radius: 0 0 4px 4px;
+}
+.santa-hat::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: 30%;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #f8fafc;
+  box-shadow: 0 0 8px rgba(248, 250, 252, 0.6);
+}
+@media (max-width: 640px) {
+  .santa-hat {
+    width: 48px;
+    height: 36px;
+    top: 0;
+    right: 6%;
+  }
+}
+
+/* --- Contagens regressivas: Natal + Ano Novo (terminal) --- */
+/* NATALINO — remover em janeiro: o wrapper lado a lado e o
+   modificador natalino (vermelho/verde no lugar do dourado). */
+.xmas-countdowns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+@media (min-width: 640px) {
+  .xmas-countdowns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.xmas-countdowns .countdown-ano-novo {
+  margin-top: 0;
+}
+.countdown-natal {
+  border-color: rgba(255, 93, 115, 0.35);
+}
+.countdown-natal .countdown-ano-novo-prompt {
+  color: #ff5d73;
+}
+.countdown-natal .countdown-ano-novo-num {
+  color: #4ade80;
+  text-shadow: 0 0 14px rgba(74, 222, 128, 0.45);
+}
+.countdown-natal .countdown-ano-novo-done {
+  color: #ff5d73;
+}
+.countdown-ano-novo {
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(255, 209, 102, 0.25);
+  border-radius: 0.9rem;
+  background: rgba(7, 11, 20, 0.72);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.countdown-ano-novo-cmd {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: #8c9bb1;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.countdown-ano-novo-prompt {
+  color: #ffd166;
+}
+.countdown-ano-novo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+.countdown-ano-novo-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.45rem 0.25rem;
+  border: 1px solid rgba(120, 229, 255, 0.14);
+  border-radius: 0.6rem;
+  background: rgba(11, 18, 32, 0.8);
+}
+.countdown-ano-novo-num {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffd166;
+  text-shadow: 0 0 14px rgba(255, 209, 102, 0.45);
+}
+.countdown-ano-novo-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7588a3;
+}
+.countdown-ano-novo-done {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: #80e9c2;
+}
+
+/* --- Selo "Feliz Natal" da loja --- */
+.xmas-seal {
+  display: inline-block;
+  margin-top: 0.9rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid rgba(255, 209, 102, 0.5);
+  border-radius: 9999px;
+  background: rgba(255, 209, 102, 0.08);
+  box-shadow: 0 0 22px rgba(255, 209, 102, 0.12);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: #ffd166;
+}
+
+/* --- Linha natalina do terminal da loja: prompt dourado --- */
+.xmas-term .store-term-prompt {
+  color: #ffd166;
+}
+
+/* --- Cards em destaque: borda dourada no lugar do glow ciano --- */
+.xmas-featured {
+  border-color: rgba(255, 209, 102, 0.5) !important;
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 209, 102, 0.14),
+    0 0 32px rgba(255, 209, 102, 0.16);
+}
+@media (hover: hover) and (pointer: fine) {
+  .store-card.xmas-featured:hover {
+    border-color: rgba(255, 209, 102, 0.75);
+    box-shadow:
+      0 24px 54px rgba(0, 0, 0, 0.45),
+      0 0 0 1px rgba(255, 209, 102, 0.2),
+      0 0 38px rgba(255, 209, 102, 0.28);
+  }
+}
+
+/* --- Navbar: filete festivo (verde/vermelho/dourado) na base --- */
+.xmas-nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 93, 115, 0.8), rgba(255, 209, 102, 0.8), rgba(74, 222, 128, 0.8), transparent);
+  pointer-events: none;
+}
+
+/* --- Rodapé: linha festiva --- */
+.xmas-footer {
+  margin-top: 1.25rem;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: #ffd166;
+}
+
+/* --- Movimento reduzido: desliga o pisca-pisca (a neve já é
+   desligada pelo próprio componente Snowfall) --- */
+@media (prefers-reduced-motion: reduce) {
+  .xmas-garland span {
+    animation: none !important;
+    opacity: 0.85;
   }
 }

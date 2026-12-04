@@ -70,6 +70,10 @@ export default function Store() {
           <p className="mt-3 font-mono text-xs text-slate-500">
             por Allan Miranda · {STORE_AUTHOR} — {services.length} serviços com preço · {projects.length} projetos feitos
           </p>
+          {/* NATALINO — remover em janeiro: selo de fim de ano da loja. */}
+          <p className="xmas-seal" role="note">
+            ✦ Feliz Natal · Boas Festas — que {new Date().getFullYear() + 1} venha com muitos projetos ✦
+          </p>
           {/* Faixa de confiança — tudo tirado do FAQ / do site, nada inventado */}
           <ul className="mx-auto mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-400">
             <li>✓ Pagamento: 50% no início e 50% na entrega, ou por marcos</li>
@@ -80,6 +84,13 @@ export default function Store() {
         </div>
 
         <div data-reveal className="glass neon-border rounded-2xl p-5 sm:p-6">
+          <p className="store-term" aria-hidden="true">
+            <span className="store-term-prompt">mirandadeveloper@loja:~$</span> ./listar --servicos {services.length} --projetos {projects.length}
+          </p>
+          {/* NATALINO — remover em janeiro. */}
+          <p className="store-term xmas-term" aria-hidden="true">
+            <span className="store-term-prompt">mirandadeveloper@loja:~$</span> ./natal --boas-festas --ate-31-dez
+          </p>
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
             <label className="relative flex-1">
               <span className="sr-only">Buscar na loja</span>
@@ -144,14 +155,14 @@ export default function Store() {
             <p className="font-display text-lg font-bold text-white">Nada por aqui... ainda.</p>
             <p className="mx-auto mt-2 max-w-md text-sm text-slate-400">Tente outra palavra ou limpe os filtros — ou fale direto com o Allan: ele também aceita projetos fora do catálogo.</p>
             <button type="button" onClick={clearFilters}
-              className="mt-6 rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-6 py-3 text-sm font-semibold text-night-950 transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+              className="btn-shine mt-6 rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-6 py-3 text-sm font-semibold text-night-950 transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
               Limpar filtros
             </button>
           </div>
         ) : (
           <div className="mt-4 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {filtered.map((item) => (
-              <StoreCard key={item.id} item={item} inCart={cart.includes(item.id)} isFavorite={favorites.includes(item.id)}
+            {filtered.map((item, index) => (
+              <StoreCard key={item.id} item={item} index={index} inCart={cart.includes(item.id)} isFavorite={favorites.includes(item.id)}
                 onDetails={() => setDetail(item)} onToggleCart={() => toggleCart(item.id)} onToggleFavorite={() => toggleFavorite(item.id)} />
             ))}
           </div>

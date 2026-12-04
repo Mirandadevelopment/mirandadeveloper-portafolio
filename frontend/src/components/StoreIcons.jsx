@@ -73,7 +73,7 @@ const PATHS = {
 
 export default function StoreIcon({ name, className = 'h-10 w-10' }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className={className} aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" data-icon={name} className={`store-icon ${className}`} aria-hidden="true">
       {PATHS[name] || PATHS.code}
     </svg>
   )
