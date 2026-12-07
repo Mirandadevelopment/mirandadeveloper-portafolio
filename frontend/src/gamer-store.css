@@ -1,0 +1,139 @@
+/* ============================================================
+   LOJA GAMER — Allan Miranda, Mirandadeveloper. (2026-12-07)
+   Estilos da loja estilo game-store premium (melhor que a Steam):
+   capas estilo "arte do jogo" em CSS puro, preço em destaque verde,
+   vitrine em destaque com rolagem horizontal e movimento nos cards.
+   Arquivo NOVO e separado do index.css: para aplicar, basta importar
+   depois do index.css no main.jsx (já feito no main.jsx desta pasta).
+   Nada aqui muda o resto do site — só a Loja (#loja).
+   ============================================================ */
+
+/* --- Fundo da seção: azul-escuro de loja de jogos, mais denso --- */
+.gamer-store {
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(90, 168, 255, 0.08), transparent 60%),
+    radial-gradient(ellipse 50% 35% at 85% 100%, rgba(156, 131, 255, 0.06), transparent 60%),
+    transparent;
+}
+
+/* --- Entrada escalonada dos cards (mesma curva do site) --- */
+@keyframes gamer-card-in {
+  from { opacity: 0; transform: translateY(22px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.gamer-card {
+  animation: gamer-card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--stagger, 0ms);
+}
+.gamer-card--featured {
+  border-color: rgba(255, 209, 102, 0.35);
+  box-shadow: 0 0 0 1px rgba(255, 209, 102, 0.08), 0 18px 44px rgba(0, 0, 0, 0.4);
+}
+
+/* --- Capa estilo "arte do jogo": gradiente + textura + brilho --- */
+.gamer-cover {
+  isolation: isolate;
+}
+.gamer-cover::before {
+  /* vinheta: escurece as bordas para o ícone e o texto saltarem */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 90% 90% at 50% 40%, transparent 45%, rgba(0, 0, 0, 0.38) 100%);
+  pointer-events: none;
+}
+.gamer-cover-ghost {
+  position: absolute;
+  inset: auto -4% -18% auto;
+  z-index: 0;
+  font-family: var(--font-display, "Archivo", sans-serif);
+  font-size: clamp(3.2rem, 9vw, 5.2rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.13);
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+.gamer-cover-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 30%, transparent 75%);
+  pointer-events: none;
+}
+.gamer-cover-icon {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gamer-cover-icon .store-icon {
+  filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.35));
+}
+.gamer-cover-icon--lg {
+  animation: none;
+}
+.gamer-cover-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.16) 50%, transparent 58%);
+  transform: translateX(-130%);
+  opacity: 0;
+  transition: transform 0.7s ease, opacity 0.4s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .gamer-card:hover .gamer-cover-shine {
+    opacity: 1;
+    transform: translateX(130%);
+  }
+  .gamer-card:hover .gamer-cover-icon {
+    transform: translateY(-4px) scale(1.12) rotate(-3deg);
+  }
+}
+
+/* --- Preço em destaque verde, estilo loja de jogos --- */
+.gamer-price {
+  color: #a3e635;
+  text-shadow: 0 0 18px rgba(163, 230, 53, 0.25);
+}
+
+/* --- Vitrine EM DESTAQUE: rolagem horizontal com snap --- */
+.gamer-spotlight {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 229, 255, 0.35) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+.gamer-spotlight::-webkit-scrollbar {
+  height: 8px;
+}
+.gamer-spotlight::-webkit-scrollbar-track {
+  background: rgba(11, 18, 32, 0.6);
+  border-radius: 8px;
+}
+.gamer-spotlight::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #78e5ff, #9c83ff);
+  border-radius: 8px;
+}
+
+/* --- Respeito a quem prefere menos movimento --- */
+@media (prefers-reduced-motion: reduce) {
+  .gamer-card {
+    animation: none;
+  }
+  .gamer-cover-shine {
+    display: none;
+  }
+}
