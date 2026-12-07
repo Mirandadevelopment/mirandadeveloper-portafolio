@@ -11,6 +11,9 @@
 // módulo do cockpit, em CSS). Nenhum conteúdo real foi apagado:
 // Feedback, LikeDislike, stats do Supabase, favoritos da Loja e o
 // carrinho único continuam com a mesma lógica e os mesmos dados.
+// LOJA GAMER + LOGIN (2026-12-07): AuthProvider envolve o QuoteProvider
+// (o carrinho por usuário precisa saber quem está logado) e o AuthModal
+// é montado aqui, fora do fluxo das seções.
 import { useEffect, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -39,7 +42,9 @@ import Timeline from './components/Timeline.jsx'
 import Testimonials from './components/Testimonials.jsx'
 import Feedback from './components/Feedback.jsx'
 import Contact from './components/Contact.jsx'
+import { AuthProvider } from './store/AuthContext.jsx'
 import { QuoteProvider } from './store/QuoteContext.jsx'
+import AuthModal from './components/AuthModal.jsx'
 import Store from './components/Store.jsx'
 import QuoteCart from './components/QuoteCart.jsx'
 import Footer from './components/Footer.jsx'
@@ -178,6 +183,7 @@ export default function App() {
   }, [])
 
   return (
+    <AuthProvider>
     <QuoteProvider>
     <div className="relative min-h-screen">
       <a
@@ -220,6 +226,9 @@ export default function App() {
       <FloatingWhatsApp />
     </div>
       <QuoteCart />
+      {/* LOJA GAMER + LOGIN: modal de entrar/criar conta do cliente. */}
+      <AuthModal />
     </QuoteProvider>
+    </AuthProvider>
   )
 }

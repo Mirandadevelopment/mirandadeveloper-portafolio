@@ -1,8 +1,14 @@
 // Loja — Allan Miranda, Mirandadeveloper.
-// Vitrine estilo "big tech": busca, filtros por tipo/categoria, ordenação
-// (destaques, menor preço, maior preço, nome), favoritos, contador de
-// resultados e cards estilo produto. Todos os preços são os reais do site
-// (store.js); projetos não têm preço — têm link para o GitHub.
+// LOJA GAMER (2026-12-07): rebuild completo do layout. Visual de loja
+// de jogos premium (melhor que a Steam): vitrine "EM DESTAQUE" com
+// rolagem horizontal, grade de cards estilo "capa de jogo", preço em
+// destaque verde, selos e busca/filtros/ordenação. Tudo que já existia
+// continua: busca, filtros por tipo/categoria, ordenação (destaques,
+// menor preço, maior preço, nome), favoritos, contador de resultados e
+// modal de detalhes. Todos os preços são os reais do site (store.js);
+// projetos não têm preço — têm link para o GitHub.
+// — Serviços (#servicos) continua sendo atalho: uma categoria clicada
+//   lá filtra a Loja aqui (evento md:store-filter), sem duplicar itens.
 import { useEffect, useMemo, useState } from 'react'
 import { catalog, services, projects, STORE_AUTHOR, SERVICE_CATEGORIES } from '../config/store.js'
 import { useQuote } from '../store/QuoteContext.jsx'
@@ -43,6 +49,8 @@ export default function Store() {
     return ['Todas', ...new Set(catalog.map((i) => i.category))]
   }, [group])
 
+  const featured = useMemo(() => catalog.filter((i) => i.featured), [])
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
     const list = catalog.filter((item) => {
@@ -68,17 +76,17 @@ export default function Store() {
   }
 
   return (
-    <section id="loja" className="cockpit-module relative scroll-mt-24 py-24" aria-labelledby="loja-title">
-      <div className="mx-auto max-w-6xl px-6">
+    <section id="loja" className="gamer-store relative scroll-mt-24 py-24" aria-labelledby="loja-title">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div data-reveal className="mb-10 text-center">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-neon-cyan">Loja</p>
+          <p className="font-mono text-xs uppercase tracking-[0.3em] text-neon-cyan">Game Store · Loja</p>
           <h2 id="loja-title" className="font-display mt-3 text-3xl font-black text-white md:text-5xl">
             A loja do <span className="text-gradient">{STORE_AUTHOR}</span>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-400 md:text-base">
-            Navegue como em uma loja de tecnologia: explore os serviços que o Allan pode fazer
+            Navegue como em uma loja de jogos: explore os serviços que o Allan pode fazer
             por você e os projetos que ele já entregou — com preço, prazo e o que está incluído.
-            Monte sua lista e peça um orçamento sem compromisso.
+            Crie sua conta, monte seu carrinho e feche o pedido no WhatsApp.
           </p>
           <p className="mt-3 font-mono text-xs text-slate-500">
             por Allan Miranda · {STORE_AUTHOR} — {services.length} serviços com preço · {projects.length} projetos feitos
@@ -96,7 +104,23 @@ export default function Store() {
           </ul>
         </div>
 
-        <div data-reveal className="glass neon-border rounded-2xl p-5 sm:p-6">
+        {/* Vitrine EM DESTAQUE — rolagem horizontal, estilo loja de jogos */}
+        <div data-reveal>
+          <div className="mb-4 flex items-end justify-between gap-4">
+            <h3 className="font-display flex items-center gap-2 text-lg font-black tracking-wide text-white uppercase sm:text-xl">
+              <span className="text-amber-300" aria-hidden="true">★</span> Em destaque
+            </h3>
+            <span className="font-mono text-xs text-slate-500">arraste para o lado →</span>
+          </div>
+          <div className="gamer-spotlight -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:px-0">
+            {featured.map((item, index) => (
+              <StoreCard key={item.id} item={item} index={index} layout="spotlight" inCart={cart.includes(item.id)} isFavorite={favorites.includes(item.id)}
+                onDetails={() => setDetail(item)} onToggleCart={() => toggleCart(item.id)} onToggleFavorite={() => toggleFavorite(item.id)} />
+            ))}
+          </div>
+        </div>
+
+        <div data-reveal className="glass neon-border mt-8 rounded-2xl p-5 sm:p-6">
           <p className="store-term" aria-hidden="true">
             <span className="store-term-prompt">mirandadeveloper@loja:~$</span> ./listar --servicos {services.length} --projetos {projects.length}
           </p>
@@ -160,7 +184,7 @@ export default function Store() {
         <p className="mt-6 text-sm text-slate-400" aria-live="polite">
           {filtered.length === 0
             ? 'Nenhum item encontrado com esses filtros.'
-            : `${filtered.length} ${filtered.length === 1 ? 'item encontrado' : 'itens encontrados'} · ${cart.length} no seu orçamento`}
+            : `${filtered.length} ${filtered.length === 1 ? 'item encontrado' : 'itens encontrados'} · ${cart.length} no seu carrinho`}
         </p>
 
         {filtered.length === 0 ? (
@@ -173,7 +197,7 @@ export default function Store() {
             </button>
           </div>
         ) : (
-          <div className="mt-4 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
             {filtered.map((item, index) => (
               <StoreCard key={item.id} item={item} index={index} inCart={cart.includes(item.id)} isFavorite={favorites.includes(item.id)}
                 onDetails={() => setDetail(item)} onToggleCart={() => toggleCart(item.id)} onToggleFavorite={() => toggleFavorite(item.id)} />

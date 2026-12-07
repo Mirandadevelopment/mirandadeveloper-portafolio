@@ -4,8 +4,11 @@
 // → Contato). O menu mobile traz também Habilidades, Processo, FAQ e
 // Feedback. Inclui o interruptor PRO MODE (estilo Bilal): intensifica
 // animações, brilhos e partículas — só visual, nada de conteúdo muda.
+// LOJA GAMER + LOGIN (2026-12-07): botão "Entrar" (abre o AuthModal)
+// e, logado, o menu do cliente com nome/e-mail e "Sair".
 import { useEffect, useState } from 'react'
 import { site } from '../config/site.js'
+import { useAuth } from '../store/AuthContext.jsx'
 
 const links = [
   { label: 'Início', href: '#inicio' },
@@ -31,6 +34,8 @@ export default function Navbar({ proMode = false, onToggleProMode }) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('#inicio')
+  const [userMenuOpen, setUserMenuOpen] = useState(false)
+  const { isLoggedIn, name, email, validating, openAuth, logout } = useAuth()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -59,7 +64,10 @@ export default function Navbar({ proMode = false, onToggleProMode }) {
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'Escape') setOpen(false)
+      if (e.key === 'Escape') {
+        setOpen(false)
+        setUserMenuOpen(false)
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -71,6 +79,9 @@ export default function Navbar({ proMode = false, onToggleProMode }) {
       document.body.style.overflow = ''
     }
   }, [open])
+
+  const firstName = String(name || '').split(' ')[0] || 'Cliente'
+  const initial = (firstName[0] || 'C').toUpperCase()
 
   return (
     <header
@@ -123,6 +134,44 @@ export default function Navbar({ proMode = false, onToggleProMode }) {
             <span className={`pro-mode-dot ${proMode ? 'pro-mode-dot--on' : ''}`} aria-hidden="true" />
             PRO MODE
           </button>
+
+          {/* Conta do cliente (loja gamer): Entrar ou menu do usuário */}
+          {validating ? (
+            <span className="hidden h-9 items-center rounded-full border border-night-700 px-3 text-xs text-slate-500 sm:inline-flex">Carregando…</span>
+          ) : isLoggedIn ? (
+            <div className="relative">
+              <button type="button" onClick={() => setUserMenuOpen((v) => !v)} aria-expanded={userMenuOpen} aria-label={`Conta de ${firstName}`}
+                className="flex items-center gap-2 rounded-full border border-neon-cyan/40 bg-night-800/70 py-1.5 pr-3 pl-1.5 text-sm font-semibold text-white transition-colors hover:border-neon-cyan/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-r from-neon-cyan to-neon-purple font-display text-xs font-bold text-night-950" aria-hidden="true">{initial}</span>
+                <span className="hidden max-w-24 truncate sm:inline">{firstName}</span>
+                <span className="text-xs text-slate-400" aria-hidden="true">▾</span>
+              </button>
+              {userMenuOpen && (
+                <>
+                  <button type="button" aria-label="Fechar menu da conta" onClick={() => setUserMenuOpen(false)}
+                    className="fixed inset-0 z-10 cursor-default" tabIndex={-1} />
+                  <div className="glass absolute right-0 z-20 mt-2 w-60 rounded-xl p-4 shadow-2xl shadow-black/60">
+                    <p className="truncate text-sm font-bold text-white">{name}</p>
+                    <p className="mt-0.5 truncate text-xs text-slate-400">{email}</p>
+                    <a href="#loja" onClick={() => setUserMenuOpen(false)}
+                      className="mt-3 block rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-4 py-2.5 text-center text-sm font-semibold text-night-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+                      Minha loja
+                    </a>
+                    <button type="button" onClick={() => { setUserMenuOpen(false); logout() }}
+                      className="mt-2 w-full rounded-lg border border-night-700 px-4 py-2.5 text-sm font-semibold text-slate-300 transition-colors hover:border-red-400/50 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+                      Sair da conta
+                    </button>
+                  </div>
+                </>
+              )}
+            </div>
+          ) : (
+            <button type="button" onClick={() => openAuth('login')}
+              className="hidden rounded-lg border border-neon-cyan/40 px-4 py-2 text-sm font-semibold text-neon-cyan transition-colors hover:bg-neon-cyan/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan sm:inline-flex">
+              Entrar
+            </button>
+          )}
+
           <a
             href="#loja"
             className="btn-shine hidden rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-5 py-2.5 text-sm font-semibold text-night-950 transition-transform duration-200 hover:scale-105 focus-visible:ring-2 focus-visible:ring-neon-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-night-950 lg:inline-flex"
@@ -162,6 +211,22 @@ export default function Navbar({ proMode = false, onToggleProMode }) {
               </li>
             ))}
           </ul>
+          {/* Conta do cliente no menu mobile */}
+          {isLoggedIn ? (
+            <div className="mt-5 rounded-lg border border-night-700 bg-night-800/60 p-4">
+              <p className="truncate text-sm font-bold text-white">{name}</p>
+              <p className="mt-0.5 truncate text-xs text-slate-400">{email}</p>
+              <button type="button" onClick={() => { setOpen(false); logout() }}
+                className="mt-3 w-full rounded-lg border border-night-700 px-4 py-2.5 text-sm font-semibold text-slate-300 transition-colors hover:border-red-400/50 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+                Sair da conta
+              </button>
+            </div>
+          ) : (
+            <button type="button" onClick={() => { setOpen(false); openAuth('login') }}
+              className="mt-5 w-full rounded-lg border border-neon-cyan/40 px-4 py-3 text-sm font-semibold text-neon-cyan transition-colors hover:bg-neon-cyan/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+              Entrar na loja
+            </button>
+          )}
           <button
             type="button"
             onClick={() => {
