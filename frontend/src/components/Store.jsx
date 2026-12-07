@@ -14,6 +14,7 @@ import { catalog, services, projects, STORE_AUTHOR, SERVICE_CATEGORIES } from '.
 import { useQuote } from '../store/QuoteContext.jsx'
 import StoreCard from './StoreCard.jsx'
 import StoreDetail from './StoreDetail.jsx'
+import StoreAbout from './StoreAbout.jsx'
 
 const GROUPS = [
   { id: 'todos', label: 'Tudo' },
@@ -29,15 +30,21 @@ export default function Store() {
   const [sort, setSort] = useState('destaques')
   const [detail, setDetail] = useState(null)
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false)
+  // Aba da loja: "Catálogo" (a loja de sempre) ou "Sobre mim" (bio,
+  // trajetória e habilidades, com o conteúdo real do site — ver
+  // StoreAbout.jsx). Não duplica as seções #sobre, #trajetoria e
+  // #habilidades da página: a aba é compacta e aponta para elas.
+  const [tab, setTab] = useState('catalogo')
 
   // Atalho de Serviços (#servicos): uma categoria clicada lá filtra a
-  // Loja aqui, sem duplicar os 21 itens em duas telas.
+  // Loja aqui (e volta para a aba do catálogo, se estava no Sobre mim).
   useEffect(() => {
     const onFilter = (e) => {
       const detail = e.detail || {}
       if (detail.group) setGroup(detail.group)
       if (detail.category) setCategory(detail.category)
       setShowFavoritesOnly(false)
+      setTab('catalogo')
     }
     window.addEventListener('md:store-filter', onFilter)
     return () => window.removeEventListener('md:store-filter', onFilter)
@@ -103,6 +110,24 @@ export default function Store() {
             <li>✓ Entrega com suporte pós-entrega</li>
           </ul>
         </div>
+
+        {/* Abas da loja: catálogo ou "Sobre mim" (bio, trajetória e
+            habilidades do Allan, com o conteúdo real do site). */}
+        <div data-reveal className="mt-8 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Abas da loja">
+          <button type="button" role="tab" aria-selected={tab === 'catalogo'} onClick={() => setTab('catalogo')}
+            className={`rounded-full px-5 py-2.5 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan ${tab === 'catalogo' ? 'bg-neon-cyan text-night-950' : 'bg-night-800 text-slate-300 hover:bg-night-700'}`}>
+            🛒 Catálogo
+          </button>
+          <button type="button" role="tab" aria-selected={tab === 'sobre'} onClick={() => setTab('sobre')}
+            className={`rounded-full px-5 py-2.5 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan ${tab === 'sobre' ? 'bg-neon-cyan text-night-950' : 'bg-night-800 text-slate-300 hover:bg-night-700'}`}>
+            👤 Sobre mim
+          </button>
+        </div>
+
+        {tab === 'sobre' ? (
+          <StoreAbout />
+        ) : (
+          <>
 
         {/* Vitrine EM DESTAQUE — rolagem horizontal, estilo loja de jogos */}
         <div data-reveal>
@@ -203,6 +228,8 @@ export default function Store() {
                 onDetails={() => setDetail(item)} onToggleCart={() => toggleCart(item.id)} onToggleFavorite={() => toggleFavorite(item.id)} />
             ))}
           </div>
+        )}
+          </>
         )}
 
         {detail && (
