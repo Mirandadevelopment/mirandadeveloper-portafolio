@@ -1,9 +1,10 @@
 // Modal de detalhes — Allan Miranda, Mirandadeveloper.
-// Modal de detalhes de um item da loja.
-// Acessibilidade: fecha com ESC e com clique fora, trava a rolagem do fundo,
-// move o foco para o botão de fechar ao abrir e o devolve ao fechar.
-// Preços e prazos são os reais do catálogo (store.js); projetos mostram
-// "Ver código no GitHub" em vez de preço.
+// LOJA GAMER (2026-12-07): mesmo conteúdo do detalhe anterior, com a
+// capa estilo "arte do jogo" e o preço em destaque verde, no visual da
+// nova loja. Acessibilidade: fecha com ESC e com clique fora, trava a
+// rolagem do fundo, move o foco para o botão de fechar ao abrir e o
+// devolve ao fechar. Preços e prazos são os reais do catálogo
+// (store.js); projetos mostram "Ver código no GitHub" em vez de preço.
 import { useEffect, useRef } from 'react'
 import StoreIcon from './StoreIcons.jsx'
 import { kindLabel, priceLabel } from '../config/store.js'
@@ -28,6 +29,8 @@ export default function StoreDetail({ item, inCart, isFavorite, onClose, onToggl
 
   if (!item) return null
 
+  const ghost = String(item.category || '').split(' ')[0].toUpperCase()
+
   const scrollToContact = () => {
     const target = document.getElementById('contato')
     if (target) target.scrollIntoView({ behavior: 'smooth' })
@@ -45,10 +48,16 @@ export default function StoreDetail({ item, inCart, isFavorite, onClose, onToggl
       <div role="dialog" aria-modal="true" aria-labelledby="store-detail-title"
         className="modal-pop glass neon-border relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl bg-night-900/95 p-6 shadow-2xl shadow-black/60 sm:rounded-2xl sm:p-8"
         onClick={(e) => e.stopPropagation()}>
-        <div className={`store-detail-hero flex h-32 items-center justify-center rounded-xl bg-gradient-to-br ${item.gradient} text-white`}>
-          <span className="icon-tile">
+        <div className={`gamer-cover relative flex aspect-[16/7] items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br ${item.gradient} text-white`}>
+          <span className="gamer-cover-ghost" aria-hidden="true">{ghost}</span>
+          <span className="gamer-cover-grid" aria-hidden="true" />
+          <span className="icon-tile gamer-cover-icon gamer-cover-icon--lg">
             <StoreIcon name={item.icon} className="h-14 w-14" />
           </span>
+          <span className="gamer-cover-shine" aria-hidden="true" />
+          {item.featured && (
+            <span className="absolute top-3 left-3 rounded-md bg-black/55 px-2 py-1 font-mono text-[10px] font-bold tracking-widest text-amber-300 ring-1 ring-amber-300/50 backdrop-blur-sm">★ DESTAQUE</span>
+          )}
         </div>
         <div className="mt-6 flex items-start justify-between gap-4">
           <div>
@@ -97,7 +106,7 @@ export default function StoreDetail({ item, inCart, isFavorite, onClose, onToggl
         <div className="mt-7 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-night-700 bg-night-800/60 px-5 py-4">
           <div>
             <div className="font-mono text-[11px] tracking-wider text-slate-500 uppercase">Investimento</div>
-            <div className="font-display text-lg font-bold text-white">{priceLabel(item)}</div>
+            <div className="gamer-price font-display text-lg font-extrabold">{priceLabel(item)}</div>
           </div>
           <div>
             <div className="font-mono text-[11px] tracking-wider text-slate-500 uppercase">Prazo</div>
@@ -123,7 +132,7 @@ export default function StoreDetail({ item, inCart, isFavorite, onClose, onToggl
           </button>
           <button type="button" onClick={onToggleCart} aria-pressed={inCart}
             className={`rounded-lg px-5 py-3.5 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan ${inCart ? 'bg-emerald-400/15 text-emerald-300 ring-1 ring-emerald-400/50' : 'border border-neon-cyan/40 text-neon-cyan hover:bg-neon-cyan/10'}`}>
-            {inCart ? '✓ No orçamento' : '+ Adicionar ao orçamento'}
+            {inCart ? '✓ No carrinho' : '+ Adicionar ao carrinho'}
           </button>
           <button type="button" onClick={onToggleFavorite} aria-pressed={isFavorite}
             aria-label={isFavorite ? 'Remover dos favoritos' : 'Salvar nos favoritos'}

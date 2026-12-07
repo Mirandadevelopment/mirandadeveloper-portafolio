@@ -272,3 +272,64 @@ export async function changePortfolioVote({ id, previousVote, nextVote }) {
   if (!res.ok) throw new Error('Não foi possível salvar a curtida.')
   return res.json()
 }
+
+// --- LOJA GAMER + LOGIN DO CLIENTE (2026-12-07) ---
+// Novas funções para a conta do cliente da loja. Reaproveitam o mesmo
+// projeto Supabase e o mesmo anonKey de site.js — nenhuma chave nova.
+// NÃO mexem nas funções de admin/moderação acima: a sessão do admin
+// continua em sessionStorage (md-auth-session) e a do cliente vive em
+// localStorage, gerenciada por store/AuthContext.jsx.
+
+/** Troca um refresh_token por uma sessão nova (access_token renovado). */
+export async function refreshSession(refreshToken) {
+  const res = await fetch(`${url}/auth/v1/token?grant_type=refresh_token`, {
+    method: 'POST',
+    headers: headers(),
+    body: JSON.stringify({ refresh_token: refreshToken }),
+  })
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) {
+    throw new Error(data?.error_description || data?.msg || 'Sessão expirada. Entre novamente.')
+  }
+  return data
+}
+
+/** Encerra a sessão no servidor (best-effort: o logout local não depende disto). */
+export async function signOut(accessToken) {
+  try {
+    await fetch(`${url}/auth/v1/logout`, {
+      method: 'POST',
+      headers: authHeaders(accessToken),
+    })
+  } catch {
+    /* sem rede: o logout local já limpa a sessão */
+  }
+  return true
+}
+
+// --- PEDIDOS AUTENTICADOS (2026-12-07) ---
+// Grava o pedido na tabela `orders` (ver supabase/migrations/orders.sql).
+// O pedido só é aceito com o access_token do cliente logado — o RLS da
+// tabela garante que user_id seja o próprio usuário (auth.uid()) e que
+// cada cliente só veja os próprios pedidos. Se a tabela ainda não existir
+// no Supabase (ela precisa ser criada no painel, ver a migration), o
+// insert falha e quem chama NÃO deve abrir o WhatsApp como se o pedido
+// tivesse sido registrado (fail safe — ver CheckoutModal.jsx).
+// Erros do banco nunca vazam para a tela: só um código genérico.
+export async function createOrder({ accessToken, order }) {
+  const res = await fetch(`${url}/rest/v1/orders`, {
+    method: 'POST',
+    headers: {
+      ...authHeaders(accessToken),
+      Prefer: 'return=representation',
+    },
+    body: JSON.stringify(order),
+  })
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) {
+    const detail = Array.isArray(data) ? data[0]?.message : data?.message
+    console.error('createOrder falhou:', res.status, detail || '(sem detalhe)')
+    throw new Error('ORDER_SAVE_FAILED')
+  }
+  return Array.isArray(data) ? data[0] : data
+}
