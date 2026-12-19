@@ -149,7 +149,7 @@ export default function AuthModal() {
     <div className="fixed inset-0 z-[90] flex items-end justify-center p-0 sm:items-center sm:p-6" role="presentation" onClick={closeAuth}>
       <div className="absolute inset-0 bg-night-950/85 backdrop-blur-sm" aria-hidden="true" />
       <div role="dialog" aria-modal="true" aria-labelledby="auth-title"
-        className="modal-pop glass neon-border relative max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-2xl bg-night-900/95 p-6 shadow-2xl shadow-black/60 sm:rounded-2xl sm:p-8"
+        className="modal-pop relative max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-neon-cyan/25 bg-night-900 p-6 text-slate-200 shadow-2xl shadow-black/60 sm:rounded-2xl sm:p-8"
         onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -188,7 +188,7 @@ export default function AuthModal() {
             <div>
               <label className="block text-xs font-semibold tracking-wider text-slate-400 uppercase" htmlFor="auth-reset-email">E-mail</label>
               <input id="auth-reset-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="voce@email.com"
-                className="mt-2 w-full rounded-lg border border-neon-cyan/20 bg-night-800/60 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none focus:border-neon-cyan/70" />
+                className="mt-2 w-full rounded-lg border border-neon-cyan/20 bg-night-800 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none focus:border-neon-cyan/70" />
             </div>
             {error && <p role="alert" className="rounded-lg border border-red-400/40 bg-red-400/10 px-4 py-3 text-sm text-red-200">{error}</p>}
             {info && <p role="status" className="rounded-lg border border-emerald-400/40 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200">{info}</p>}
@@ -207,24 +207,24 @@ export default function AuthModal() {
               <div>
                 <label className="block text-xs font-semibold tracking-wider text-slate-400 uppercase" htmlFor="auth-name">Seu nome</label>
                 <input id="auth-name" type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Como posso te chamar?"
-                  className="mt-2 w-full rounded-lg border border-neon-cyan/20 bg-night-800/60 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none focus:border-neon-cyan/70" />
+                  className="mt-2 w-full rounded-lg border border-neon-cyan/20 bg-night-800 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none focus:border-neon-cyan/70" />
               </div>
             )}
             <div>
               <label className="block text-xs font-semibold tracking-wider text-slate-400 uppercase" htmlFor="auth-email">E-mail</label>
               <input id="auth-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="voce@email.com"
-                className="mt-2 w-full rounded-lg border border-neon-cyan/20 bg-night-800/60 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none focus:border-neon-cyan/70" />
+                className="mt-2 w-full rounded-lg border border-neon-cyan/20 bg-night-800 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none focus:border-neon-cyan/70" />
             </div>
             <div>
               <label className="block text-xs font-semibold tracking-wider text-slate-400 uppercase" htmlFor="auth-password">Senha</label>
               <input id="auth-password" type="password" autoComplete={isSignup ? 'new-password' : 'current-password'} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={isSignup ? 'Mínimo de 8 caracteres' : 'Sua senha'}
-                className="mt-2 w-full rounded-lg border border-neon-cyan/20 bg-night-800/60 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none focus:border-neon-cyan/70" />
+                className="mt-2 w-full rounded-lg border border-neon-cyan/20 bg-night-800 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none focus:border-neon-cyan/70" />
             </div>
             {isSignup && (
               <div>
                 <label className="block text-xs font-semibold tracking-wider text-slate-400 uppercase" htmlFor="auth-password-confirm">Confirmar senha</label>
                 <input id="auth-password-confirm" type="password" autoComplete="new-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Repita a senha"
-                  className="mt-2 w-full rounded-lg border border-neon-cyan/20 bg-night-800/60 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none focus:border-neon-cyan/70" />
+                  className="mt-2 w-full rounded-lg border border-neon-cyan/20 bg-night-800 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none focus:border-neon-cyan/70" />
               </div>
             )}
             {isSignup && (

@@ -103,7 +103,7 @@ export default function QuoteCart() {
               ) : (
                 <ul className="space-y-3">
                   {cartItems.map((item, index) => (
-                    <li key={item.id} className="cart-item glass neon-border flex items-start gap-3 rounded-xl p-4" style={{ '--stagger': `${Math.min(index, 9) * 45}ms` }}>
+                    <li key={item.id} className="cart-item flex items-start gap-3 rounded-xl border border-neon-cyan/25 bg-night-800 p-4 text-slate-200 shadow-lg shadow-black/30" style={{ '--stagger': `${Math.min(index, 9) * 45}ms` }}>
                       <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${item.gradient} font-display text-sm font-bold text-white`}>
                         {item.title.slice(0, 2).toUpperCase()}
                       </div>
