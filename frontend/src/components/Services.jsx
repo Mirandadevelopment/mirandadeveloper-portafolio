@@ -11,6 +11,16 @@
 // único da Loja (useQuote) — nada foi recriado, só mudou de lugar
 // a vitrine. Os 21 itens, preços, prazos e descrições continuam
 // todos na Loja, com os mesmos ids.
+// FIX TELA PRETA (2026-12-07): o botão "Enviar no WhatsApp" daqui
+// chamava buildWhatsAppUrl(), que foi REMOVIDA do QuoteContext no
+// endurecimento de segurança do PR #5 (o atalho anônimo furava o
+// checkout autenticado). Como o botão só chamava a função com o
+// carrinho não vazio, a página carregava normal e QUEBRAVA no primeiro
+// "+ Carrinho" — TypeError que derrubava a árvore inteira (sem error
+// boundary, a tela ficava totalmente preta). O botão agora abre o
+// carrinho, onde o checkout autenticado ("Finalizar pedido no
+// WhatsApp") finaliza o pedido com o pedido registrado no Supabase.
+// Não recriar atalho anônimo de WhatsApp aqui.
 import { useMemo, useState } from 'react'
 import { useQuote } from '../store/QuoteContext.jsx'
 import { services, SERVICE_CATEGORIES, formatBRL } from '../config/store.js'
@@ -37,7 +47,7 @@ function goToStore(category) {
 }
 
 export default function Services() {
-  const { cart, totals, clientName, setClientName, buildWhatsAppUrl, setCartOpen } = useQuote()
+  const { cart, totals, clientName, setClientName, setCartOpen } = useQuote()
   const [activeCat, setActiveCat] = useState(null)
 
   const byCategory = useMemo(() => {
@@ -191,22 +201,18 @@ export default function Services() {
               </div>
 
               <Magnetic>
-                <a
-                  href={selectedList.length ? buildWhatsAppUrl() : undefined}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-disabled={selectedList.length === 0}
-                  onClick={(e) => {
-                    if (selectedList.length === 0) e.preventDefault()
-                  }}
+                <button
+                  type="button"
+                  disabled={selectedList.length === 0}
+                  onClick={() => setCartOpen(true)}
                   className={`mt-5 flex w-full items-center justify-center gap-2 rounded-lg px-6 py-3.5 font-semibold transition-all duration-200 ${
                     selectedList.length
                       ? 'bg-gradient-to-r from-emerald-400 to-neon-cyan text-night-950 hover:scale-[1.02] focus-visible:ring-2 focus-visible:ring-neon-cyan'
                       : 'cursor-not-allowed bg-night-700 text-slate-500'
                   }`}
                 >
-                  Enviar no WhatsApp
-                </a>
+                  {selectedList.length ? 'Finalizar pedido no WhatsApp' : 'Selecione um item para finalizar'}
+                </button>
               </Magnetic>
 
               <button

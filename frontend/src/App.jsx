@@ -48,6 +48,7 @@ import AuthModal from './components/AuthModal.jsx'
 import Store from './components/Store.jsx'
 import QuoteCart from './components/QuoteCart.jsx'
 import Footer from './components/Footer.jsx'
+import { PrivacySection, TermsSection } from './components/Legal.jsx'
 import { recordPortfolioEvent } from './lib/supabase.js'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -219,7 +220,17 @@ export default function App() {
         <Timeline />
         <Testimonials />
         <Feedback />
+        <section id="sistemas" className="relative">
+          <div className="mx-auto max-w-4xl px-6 py-16 text-center">
+            <p className="font-mono text-[11px] tracking-[0.25em] text-neon-cyan uppercase">Mirandadeveloper Sistemas</p>
+            <h2 className="font-display mt-2 text-3xl font-bold text-white">Informática e Montador de PC gratuito</h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-300">Monte a seleção de peças por uso, marca e geração do processador e marca da placa de vídeo, com valores médios pesquisados, total ao vivo e links das lojas para comprar você mesmo. Montagem presencial no Rio de Janeiro e região, base em Magé, RJ: trabalho R$ 199, gamer R$ 299, top de linha a partir de R$ 399, mais deslocamento combinado antes.</p>
+            <a href="sistemas.html" className="btn-shine mt-6 inline-block rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-6 py-3.5 font-semibold text-night-950">Abrir Montador de PC</a>
+          </div>
+        </section>
         <Contact />
+        <PrivacySection />
+        <TermsSection />
       </main>
       <Footer />
       <BackToTop />
