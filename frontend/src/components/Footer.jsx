@@ -57,7 +57,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-night-800 pt-6 text-center text-xs text-slate-500 sm:flex-row">
-          <p>&copy; {new Date().getFullYear()} Allan Miranda da Rosa — Mirandadeveloper · MEI · Magé, RJ, Brasil · {site.email} · {site.phone}</p>
+          <p>&copy; {new Date().getFullYear()} 62.893.074 ALLAN MIRANDA DA ROSA — Mirandadeveloper · MEI · CNPJ 62.893.074/0001-51 · Magé, RJ, Brasil · {site.email} · {site.phone}</p>
           <a href="#inicio" className="text-neon-cyan transition-colors hover:text-neon-purple">
             voltar ao topo &uarr;
           </a>

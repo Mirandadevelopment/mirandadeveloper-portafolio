@@ -16,7 +16,7 @@ export function PrivacySection() {
       <div className={wrap}>
         <p className="font-mono text-[11px] tracking-[0.25em] text-neon-cyan uppercase">Documento legal · versão {LEGAL_VERSION}</p>
         <h2 className={`${h} mt-2`}>Política de Privacidade</h2>
-        <p className={p}>Responsável: Allan Miranda da Rosa, Mirandadeveloper, microempreendedor individual (MEI) em Magé, RJ, Brasil. Contato de privacidade: {site.email} e WhatsApp {site.phone}.</p>
+        <p className={p}>Responsável: 62.893.074 ALLAN MIRANDA DA ROSA, Mirandadeveloper, microempreendedor individual (MEI), CNPJ 62.893.074/0001-51, em Magé, RJ, Brasil. Contato de privacidade: {site.email} e WhatsApp {site.phone}.</p>
         <h3 className={sub}>Dados coletados</h3>
         <p className={p}>Cadastro: nome, e-mail e senha protegida pelo provedor de autenticação. Pedido: nome, e-mail, itens escolhidos, prioridade e recado. Métricas do site: eventos de visita, clique e download com identificador de sessão, sem nome. Não pedimos CPF, endereço ou dado de pagamento no site.</p>
         <h3 className={sub}>Para que usamos</h3>
@@ -40,7 +40,7 @@ export function TermsSection() {
       <div className={wrap}>
         <p className="font-mono text-[11px] tracking-[0.25em] text-neon-cyan uppercase">Documento legal · versão {LEGAL_VERSION}</p>
         <h2 className={`${h} mt-2`}>Termos de Uso e de Compra</h2>
-        <p className={p}>Vendedor: Allan Miranda da Rosa, Mirandadeveloper, MEI em Magé, RJ, Brasil. Contato: {site.email}, WhatsApp {site.phone}.</p>
+        <p className={p}>Vendedor: 62.893.074 ALLAN MIRANDA DA ROSA, Mirandadeveloper, MEI, CNPJ 62.893.074/0001-51, em Magé, RJ, Brasil. Contato: {site.email}, WhatsApp {site.phone}.</p>
         <h3 className={sub}>Como funciona</h3>
         <p className={p}>Os preços do catálogo são valores a partir de, porque cada serviço é personalizado. O preço final, prazo e forma de pagamento são fechados no WhatsApp antes de qualquer cobrança. Não há pagamento dentro do site. Orçamento vale por 7 dias, salvo prazo diferente combinado por escrito.</p>
         <h3 className={sub}>Pagamento, cancelamento e reembolso</h3>
