@@ -91,12 +91,12 @@ export default function Store() {
             A loja do <span className="text-gradient">{STORE_AUTHOR}</span>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-400 md:text-base">
-            Navegue como em uma loja de jogos: explore os serviços que o Allan pode fazer
+            Navegue como em uma loja de jogos: explore os serviços que Miranda pode fazer
             por você e os projetos que ele já entregou — com preço, prazo e o que está incluído.
             Crie sua conta, monte seu carrinho e feche o pedido no WhatsApp.
           </p>
           <p className="mt-3 font-mono text-xs text-slate-500">
-            por Allan Miranda · {STORE_AUTHOR} — {services.length} serviços com preço · {projects.length} projetos feitos
+            por Miranda · {STORE_AUTHOR} — {services.length} serviços com preço · {projects.length} projetos feitos
           </p>
           {/* NATALINO — remover em janeiro: selo de fim de ano da loja. */}
           <p className="xmas-seal" role="note">
@@ -215,7 +215,7 @@ export default function Store() {
         {filtered.length === 0 ? (
           <div className="glass neon-border mt-4 rounded-2xl p-10 text-center">
             <p className="font-display text-lg font-bold text-white">Nada por aqui... ainda.</p>
-            <p className="mx-auto mt-2 max-w-md text-sm text-slate-400">Tente outra palavra ou limpe os filtros — ou fale direto com o Allan: ele também aceita projetos fora do catálogo.</p>
+            <p className="mx-auto mt-2 max-w-md text-sm text-slate-400">Tente outra palavra ou limpe os filtros — ou fale direto com Miranda: ele também aceita projetos fora do catálogo.</p>
             <button type="button" onClick={clearFilters}
               className="btn-shine mt-6 rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-6 py-3 text-sm font-semibold text-night-950 transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
               Limpar filtros

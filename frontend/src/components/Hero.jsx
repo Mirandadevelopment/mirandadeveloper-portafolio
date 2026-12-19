@@ -164,7 +164,7 @@ export default function Hero({ proMode = false, onToggleProMode }) {
           </div>
           <div className="cockpit-panel cockpit-panel--right">
             <span className="cockpit-panel-title">BIO // PILOTO</span>
-            <span className="cockpit-panel-row"><b>ALLAN</b> Miranda</span>
+            <span className="cockpit-panel-row"><b>MIRANDA</b></span>
             <span className="cockpit-panel-row"><b>ADS</b> Unicesumar</span>
             <span className="cockpit-panel-row"><b>OPS</b> Petrobras · Sodexo</span>
             <span className="cockpit-panel-bar"><i style={{ width: '78%' }} /></span>
@@ -182,9 +182,8 @@ export default function Hero({ proMode = false, onToggleProMode }) {
           <div className="hero-copy">
             <p className="hero-kicker">Engenharia digital <span>—</span> do conceito ao código</p>
             <h1 className="hero-name">
-              <span className="sr-only">Allan </span>
-              <GlitchText text="Allan" />
-              <span>Miranda<span className="hero-name-period">.</span></span>
+              <GlitchText text="Miranda" />
+              <span className="hero-name-period">.</span>
             </h1>
             <p className="hero-role"><span className="text-gradient">Full Stack</span> <span>/</span> Sistemas <span>/</span> FiveM</p>
             <p

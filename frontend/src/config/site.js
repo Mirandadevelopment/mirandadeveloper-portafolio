@@ -1,6 +1,6 @@
 export const site = {
-  name: 'Allan Miranda',
-  fullName: 'Allan Miranda',
+  name: 'Miranda',
+  fullName: 'Miranda',
   brand: 'mirandadeveloper',
   role: 'Analista de Sistemas · Full Stack · Especialista FiveM & Logística',
   email: 'zeusmiranda63@gmail.com',

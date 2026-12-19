@@ -13,7 +13,7 @@
 // Não inventar clientes, preços, depoimentos ou métricas.
 
 export const STORE_AUTHOR = 'Mirandadeveloper'
-export const STORE_OWNER = 'Allan Miranda'
+export const STORE_OWNER = 'Miranda'
 export const WHATSAPP_NUMBER = '5521980453478' // (21) 98045-3478
 export const CONTACT_EMAIL = 'zeusmiranda63@gmail.com'
 export const GITHUB_PROFILE = 'https://github.com/Mirandadevelopment'
@@ -298,7 +298,7 @@ export const catalog = [
     id: 'proj-miranda', kind: 'project', category: 'Full Stack',
     title: 'Portfolio Miranda',
     tagline: 'Este portfólio: o próprio site onde você está.',
-    description: 'Portfólio pessoal de Allan Miranda — o site onde você está navegando agora, com a loja, os serviços e os projetos.',
+    description: 'Portfólio pessoal de Miranda — o site onde você está navegando agora, com a loja, os serviços e os projetos.',
     deliverables: ['Site portfólio completo', 'Loja de serviços e projetos', 'Deploy no GitHub Pages'],
     tech: ['React', 'Vite', 'Tailwind CSS', 'Supabase'], process: ['Design', 'Desenvolvimento', 'Deploy no GitHub Pages'],
     repo: 'https://github.com/Mirandadevelopment/portfolio-miranda',

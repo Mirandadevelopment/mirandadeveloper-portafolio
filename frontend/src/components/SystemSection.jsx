@@ -4,7 +4,7 @@ import SectionHeading from './SectionHeading.jsx'
 
 const codeLines = [
   { text: '// ALL.M SYSTEM v2.1 — perfil operacional', color: 'text-slate-500' },
-  { text: 'const allan = {', color: 'text-slate-300' },
+  { text: 'const miranda = {', color: 'text-slate-300' },
   { text: '  id: "PQD_82061",', color: 'text-emerald-400' },
   { text: '  role: "Full Stack & FiveM Specialist",', color: 'text-sky-400' },
   { text: '  stack: ["Lua", "JS", "Node", "React"],', color: 'text-purple-400' },
@@ -47,7 +47,7 @@ export default function SystemSection() {
             eyebrowClass="text-neon-cyan"
             title={
               <>
-                Allan Miranda em <span className="text-gradient">execução</span>
+                Miranda em <span className="text-gradient">execução</span>
               </>
             }
             description="Um perfil que roda como um programa bem escrito: sem bugs, com otimização máxima."
