@@ -2156,3 +2156,92 @@ section[id] {
     display: none;
   }
 }
+
+/* ============================================================
+   LAYOUT VIVO — Allan Miranda, Mirandadeveloper (2026-12-19)
+   Cards, botões e categorias animados, nada estático sem vida.
+   Só transform/opacity/box-shadow: zero layout shift.
+   Terminal mantém altura fixa já publicada.
+   ============================================================ */
+:root{--vivo-cyan:#78e5ff;--vivo-violet:#9c83ff;--vivo-gold:#ffd166;--vivo-green:#a3e635}
+@keyframes vivo-rise{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes vivo-glow{0%,100%{box-shadow:0 0 0 rgba(120,229,255,0),0 14px 34px rgba(0,0,0,.35)}50%{box-shadow:0 0 26px rgba(120,229,255,.18),0 18px 42px rgba(0,0,0,.42)}}
+@keyframes vivo-border{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes vivo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes vivo-pulse-ring{0%{box-shadow:0 0 0 0 rgba(120,229,255,.45)}100%{box-shadow:0 0 0 16px rgba(120,229,255,0)}}
+@keyframes vivo-shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes vivo-pop{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
+
+/* Cards: entrada escalonada + respiro de brilho + lift */
+main article,main .glass,main .neon-border,.gamer-card,.cart-item{
+  animation:vivo-rise .7s cubic-bezier(.22,1,.36,1) backwards,vivo-glow 5s ease-in-out infinite;
+  transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .3s ease,box-shadow .35s ease;
+  will-change:transform}
+main .grid>*:nth-child(2){animation-delay:.06s}main .grid>*:nth-child(3){animation-delay:.12s}
+main .grid>*:nth-child(4){animation-delay:.18s}main .grid>*:nth-child(5){animation-delay:.24s}
+main .grid>*:nth-child(6){animation-delay:.3s}main .grid>*:nth-child(7){animation-delay:.36s}
+main .grid>*:nth-child(8){animation-delay:.42s}main .grid>*:nth-child(n+9){animation-delay:.48s}
+@media(hover:hover) and (pointer:fine){
+  main article:hover,main .glass:hover,.gamer-card:hover{
+    transform:translateY(-7px) scale(1.012) rotate(-.25deg);
+    border-color:rgba(120,229,255,.55)!important;
+    box-shadow:0 24px 54px rgba(0,0,0,.5),0 0 34px rgba(120,229,255,.22),0 0 12px rgba(156,131,255,.25)}
+  main article:hover img,main .glass:hover img{transform:scale(1.05) rotate(.5deg)}
+}
+main img{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+main article:active,.gamer-card:active{transform:scale(.985)}
+
+/* Botões: gradiente vivo, shine, lift, clique com pulso */
+button,a[class*="btn"],.btn-shine,.cockpit-pro-btn,.cockpit-node-btn{
+  position:relative;overflow:hidden;isolation:isolate;
+  transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .3s ease,border-color .25s ease,filter .25s ease}
+button::after,a[class*="btn"]::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);
+  transform:translateX(-140%);transition:transform .65s ease}
+@media(hover:hover) and (pointer:fine){
+  button:hover,a[class*="btn"]:hover{
+    transform:translateY(-3px) scale(1.025);filter:brightness(1.12) saturate(1.15);
+    box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 26px rgba(120,229,255,.35)}
+  button:hover::after,a[class*="btn"]:hover::after{transform:translateX(140%)}
+}
+button:active,a[class*="btn"]:active{transform:scale(.94);animation:vivo-pulse-ring .45s ease}
+button:focus-visible,a:focus-visible{outline:2px solid var(--vivo-cyan);outline-offset:3px}
+
+/* Categorias / filtros / chips: flutuam, ativo pulsa dourado */
+[aria-pressed],main [role="tab"],.cockpit-node-item{
+  transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease,border-color .3s ease,background .3s ease}
+@media(hover:hover) and (pointer:fine){
+  [aria-pressed]:hover,main [role="tab"]:hover{transform:translateY(-4px) scale(1.05) rotate(-.6deg)}
+}
+[aria-pressed="true"],main [role="tab"][aria-selected="true"]{
+  border-color:rgba(255,209,102,.85)!important;color:var(--vivo-gold)!important;
+  background:linear-gradient(120deg,rgba(255,209,102,.16),rgba(120,229,255,.12),rgba(156,131,255,.16));
+  background-size:220% 220%;animation:vivo-border 3.5s ease infinite,vivo-pop .45s ease;
+  box-shadow:0 0 24px rgba(255,209,102,.32),0 10px 26px rgba(0,0,0,.4)}
+
+/* Títulos com brilho correndo, links com sublinhado vivo */
+h1,h2{background-image:linear-gradient(100deg,#fff 30%,var(--vivo-cyan) 48%,var(--vivo-violet) 58%,#fff 75%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
+  animation:vivo-shimmer 7s linear infinite}
+nav a,footer a{position:relative;transition:color .25s ease,transform .25s ease}
+nav a::after,footer a::after{content:"";position:absolute;left:0;bottom:-3px;height:2px;width:100%;
+  background:linear-gradient(90deg,var(--vivo-cyan),var(--vivo-violet),var(--vivo-gold));
+  transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+@media(hover:hover){nav a:hover,footer a:hover{transform:translateY(-2px)}nav a:hover::after,footer a:hover::after{transform:scaleX(1)}}
+
+/* Contagens, preço, selos e flutuantes respirando */
+.countdown-ano-novo-cell,[class*="countdown"] [class*="cell"]{animation:vivo-float 3.6s ease-in-out infinite}
+.gamer-price{animation:vivo-pop 2.8s ease-in-out infinite;display:inline-block}
+.cart-badge-pop{animation:vivo-pop .5s ease}
+input,select,textarea{transition:border-color .25s ease,box-shadow .3s ease,transform .25s ease}
+input:focus,select:focus,textarea:focus{border-color:rgba(120,229,255,.7)!important;
+  box-shadow:0 0 0 3px rgba(120,229,255,.18),0 0 22px rgba(120,229,255,.22);transform:translateY(-1px)}
+section{scroll-margin-top:5.5rem}
+@media(max-width:640px){
+  main article,main .glass{animation-duration:.55s,6s}
+  button:active{transform:scale(.92)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
