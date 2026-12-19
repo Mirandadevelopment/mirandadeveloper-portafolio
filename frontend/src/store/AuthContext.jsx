@@ -184,8 +184,8 @@ export function AuthProvider({ children }) {
   // Retorna { needsConfirmation: true } quando o Supabase exige
   // confirmação por e-mail (nesse caso ainda não há sessão).
   const register = useCallback(
-    async ({ name, email, password }) => {
-      const data = await signUp({ name, email, password })
+    async ({ name, email, password, legalVersion, acceptedAt, adultConfirmed }) => {
+      const data = await signUp({ name, email, password, legalVersion, acceptedAt, adultConfirmed })
       if (!data?.access_token) return { needsConfirmation: true }
       const next = clientSessionFromAuth(data)
       writeStoredSession(next)

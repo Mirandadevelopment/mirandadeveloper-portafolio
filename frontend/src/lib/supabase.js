@@ -18,14 +18,14 @@ export function getSiteOrigin() {
   return site.publicUrl
 }
 
-export async function signUp({ name, email, password }) {
+export async function signUp({ name, email, password, legalVersion, acceptedAt, adultConfirmed }) {
   const res = await fetch(`${url}/auth/v1/signup`, {
     method: 'POST',
     headers: headers(),
     body: JSON.stringify({
       email: email.trim().toLowerCase(),
       password,
-      data: { full_name: name.trim() },
+      data: { full_name: name.trim(), legal_version: legalVersion, legal_accepted_at: acceptedAt, adult_confirmed: Boolean(adultConfirmed) },
     }),
   })
   const data = await res.json().catch(() => ({}))

@@ -12,6 +12,7 @@
 //   StoreDetail.jsx).
 import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '../store/AuthContext.jsx'
+import { LEGAL_VERSION } from './Legal.jsx'
 
 function translateAuthError(err) {
   const msg = String(err?.message || err || '')
@@ -37,6 +38,8 @@ export default function AuthModal() {
   const [info, setInfo] = useState('')
   const [busy, setBusy] = useState(false)
   const [showReset, setShowReset] = useState(false)
+  const [acceptedLegal, setAcceptedLegal] = useState(false)
+  const [adultConfirmed, setAdultConfirmed] = useState(false)
   const closeRef = useRef(null)
   const previousFocus = useRef(null)
 
@@ -66,6 +69,8 @@ export default function AuthModal() {
     setShowReset(false)
     setPassword('')
     setConfirmPassword('')
+    setAcceptedLegal(false)
+    setAdultConfirmed(false)
   }, [authModalOpen, authMode])
 
   if (!authModalOpen) return null
@@ -94,11 +99,19 @@ export default function AuthModal() {
         setError('As senhas não coincidem.')
         return
       }
+      if (!adultConfirmed) {
+        setError('Confirme que você tem 18 anos ou mais, ou que está acompanhado do responsável legal.')
+        return
+      }
+      if (!acceptedLegal) {
+        setError('Aceite os Termos de Uso e a Política de Privacidade para criar a conta.')
+        return
+      }
     }
     setBusy(true)
     try {
       if (isSignup) {
-        const result = await register({ name: name.trim(), email: cleanEmail, password })
+        const result = await register({ name: name.trim(), email: cleanEmail, password, legalVersion: LEGAL_VERSION, acceptedAt: new Date().toISOString(), adultConfirmed })
         if (result?.needsConfirmation) {
           setInfo('Conta criada! Enviamos um link de confirmação para o seu e-mail — abra o link e depois volte para entrar.')
         }
@@ -212,6 +225,18 @@ export default function AuthModal() {
                 <label className="block text-xs font-semibold tracking-wider text-slate-400 uppercase" htmlFor="auth-password-confirm">Confirmar senha</label>
                 <input id="auth-password-confirm" type="password" autoComplete="new-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Repita a senha"
                   className="mt-2 w-full rounded-lg border border-neon-cyan/20 bg-night-800/60 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none focus:border-neon-cyan/70" />
+              </div>
+            )}
+            {isSignup && (
+              <div className="space-y-3 text-sm text-slate-300">
+                <label className="flex items-start gap-3">
+                  <input type="checkbox" checked={adultConfirmed} onChange={(e) => setAdultConfirmed(e.target.checked)} className="mt-1 h-4 w-4 accent-cyan-400" />
+                  <span>Tenho 18 anos ou mais, ou estou acompanhado de pai, mãe ou responsável legal.</span>
+                </label>
+                <label className="flex items-start gap-3">
+                  <input type="checkbox" checked={acceptedLegal} onChange={(e) => setAcceptedLegal(e.target.checked)} className="mt-1 h-4 w-4 accent-cyan-400" />
+                  <span>Li e aceito os <a href="#termos" onClick={closeAuth} className="text-neon-cyan underline">Termos de Uso</a> e a <a href="#privacidade" onClick={closeAuth} className="text-neon-cyan underline">Política de Privacidade</a> (versão {LEGAL_VERSION}).</span>
+                </label>
               </div>
             )}
             {error && <p role="alert" className="rounded-lg border border-red-400/40 bg-red-400/10 px-4 py-3 text-sm text-red-200">{error}</p>}
