@@ -1321,11 +1321,21 @@ section[id] {
   text-transform: uppercase;
 }
 .terminal-body {
-  min-height: 7.6rem;
+  /* Altura fixa reservada: todas as 12 linhas (6 comandos + 6 saídas)
+     já têm espaço desde o início, então reiniciar a animação não
+     puxa o site abaixo para cima. Mobile estreito quebra linhas,
+     por isso reserva maior; telas maiores reservam o exato. */
+  min-height: 23.8rem;
   padding: 0.9rem 1rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.78rem;
   line-height: 1.75;
+}
+@media (min-width: 360px) {
+  .terminal-body { min-height: 21rem; }
+}
+@media (min-width: 430px) {
+  .terminal-body { min-height: 19.6rem; }
 }
 .terminal-cmd {
   color: #dff8ff;
