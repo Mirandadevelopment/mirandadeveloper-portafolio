@@ -19,7 +19,8 @@ export function getSiteOrigin() {
 }
 
 export async function signUp({ name, email, password, legalVersion, acceptedAt, adultConfirmed }) {
-  const res = await fetch(`${url}/auth/v1/signup`, {
+  const redirectTo = getSiteOrigin()
+  const res = await fetch(`${url}/auth/v1/signup?redirect_to=${encodeURIComponent(redirectTo)}`, {
     method: 'POST',
     headers: headers(),
     body: JSON.stringify({
