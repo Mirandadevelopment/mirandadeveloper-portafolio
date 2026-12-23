@@ -47,8 +47,8 @@ export function TermsSection() {
         <p className={p}>Quando houver entrada, ela e o restante são combinados por escrito antes do início. Você pode desistir em até 7 dias da contratação fora de estabelecimento, conforme o Código de Defesa do Consumidor, com devolução do que foi pago pelo serviço ainda não executado. Depois do início, o cancelamento considera o trabalho já entregue e comprovado. Planos mensais podem ser cancelados a qualquer momento pelo WhatsApp ou e-mail, valendo para o ciclo seguinte, sem multa de cancelamento. Reajuste de plano mensal só com aviso de pelo menos 30 dias.</p>
         <h3 className={sub}>Montador de PC e montagem presencial</h3>
         <p className={p}>O Montador de PC é gratuito e mostra valores médios pesquisados, com data, que podem mudar nas lojas. Você compra as peças diretamente na loja escolhida. A montagem presencial é cobrada à parte: trabalho R$ 199, gamer R$ 299 e top de linha a partir de R$ 399, no Rio de Janeiro e região, com deslocamento por corrida de aplicativo ida e volta combinada antes da visita.</p>
-        <h3 className={sub}>Produtos de afiliado</h3>
-        <p className={p}>Produtos marcados com publicidade levam a lojas parceiras por link de afiliado do Allan, que pode receber comissão sem custo extra para você. Preço, estoque, entrega e garantia são da loja vendedora.</p>
+        <h3 className={sub}>Produtos das lojas oficiais</h3>
+        <p className={p}>Produtos marcados com #publi levam às lojas oficiais pelo link oficial da loja, sem custo extra para você. Preço, estoque, entrega e garantia são da loja vendedora.</p>
         <h3 className={sub}>Conta e idade</h3>
         <p className={p}>Você é responsável pela sua senha e pelas ações na sua conta. Cadastro para maiores de 18 anos; menor só com responsável legal. Ao criar conta, você aceita estes Termos e a Política de Privacidade, e registramos a versão aceita e a data.</p>
         <h3 className={sub}>Denúncia e direitos autorais</h3>
