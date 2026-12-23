@@ -231,8 +231,8 @@ export default function App() {
         <section id="comunidade" className="relative">
           <div className="mx-auto max-w-4xl px-6 py-16 text-center">
             <p className="font-mono text-[11px] tracking-[0.25em] text-neon-cyan uppercase">Miranda Ofertas</p>
-            <h2 className="font-display mt-2 text-3xl font-bold text-white">Comunidade de ofertas de PC e setup</h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-300">Oferta de PC, hardware, periférico e setup gamer com a loja oficial no post, preço com data e link oficial da loja. Sem enrolação e sem preço inventado. #publi</p>
+            <h2 className="font-display mt-2 text-3xl font-bold text-white">Comunidade gratuita de ofertas de PC e setup</h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-300">Grupo gratuito no Telegram só pra receber oferta de PC, hardware, periférico e setup gamer das lojas oficiais: Mercado Livre, Shopee, TikTok Shop, Terabyte, Amazon e outros sites. Cada post mostra a loja oficial, o preço com data e o link oficial da loja pra comprar direto nela. Sem enrolação e sem preço inventado. #publi</p>
             <a href="https://t.me/mirandadeveloper_ofertas" target="_blank" rel="noopener noreferrer" className="btn-shine mt-6 inline-block rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-6 py-3.5 font-semibold text-night-950">Entrar na comunidade de ofertas no Telegram</a>
           </div>
         </section>
