@@ -50,12 +50,15 @@ import QuoteCart from './components/QuoteCart.jsx'
 import Footer from './components/Footer.jsx'
 import { PrivacySection, TermsSection } from './components/Legal.jsx'
 import { recordPortfolioEvent } from './lib/supabase.js'
+import { LanguageProvider, texts, useLanguage } from './i18n.jsx'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const PRO_MODE_KEY = 'mirandadeveloper-pro-mode'
 
-export default function App() {
+function SiteApp() {
+  const { lang } = useLanguage()
+  const tx = texts[lang]
   // PRO MODE (estilo Bilal): intensifica animações, brilhos e
   // partículas do cockpit. É só visual — nada de conteúdo muda.
   const [proMode, setProMode] = useState(() => {
@@ -191,7 +194,7 @@ export default function App() {
         href="#conteudo"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:rounded-lg focus:bg-gradient-to-r focus:from-neon-cyan focus:to-neon-purple focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-night-950"
       >
-        Pular para o conteúdo
+        {tx.skip}
       </a>
 
       <ScrollProgress />
@@ -223,17 +226,17 @@ export default function App() {
         <section id="sistemas" className="relative">
           <div className="mx-auto max-w-4xl px-6 py-16 text-center">
             <p className="font-mono text-[11px] tracking-[0.25em] text-neon-cyan uppercase">Mirandadeveloper Sistemas</p>
-            <h2 className="font-display mt-2 text-3xl font-bold text-white">Informática e Montador de PC gratuito</h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-300">Monte a seleção de peças por uso, marca e geração do processador e marca da placa de vídeo, com valores médios pesquisados, total ao vivo e links das lojas para comprar você mesmo. Montagem presencial no Rio de Janeiro e região, base em Magé, RJ: trabalho R$ 199, gamer R$ 299, top de linha a partir de R$ 399, mais deslocamento combinado antes.</p>
-            <a href="sistemas.html" className="btn-shine mt-6 inline-block rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-6 py-3.5 font-semibold text-night-950">Abrir Montador de PC</a>
+            <h2 className="font-display mt-2 text-3xl font-bold text-white">{tx.sistemasTitle}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-300">{tx.sistemasText}</p>
+            <a href="sistemas.html" className="btn-shine mt-6 inline-block rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-6 py-3.5 font-semibold text-night-950">{tx.sistemasButton}</a>
           </div>
         </section>
         <section id="comunidade" className="relative">
           <div className="mx-auto max-w-4xl px-6 py-16 text-center">
             <p className="font-mono text-[11px] tracking-[0.25em] text-neon-cyan uppercase">Miranda Ofertas</p>
-            <h2 className="font-display mt-2 text-3xl font-bold text-white">Comunidade gratuita de ofertas de PC e setup</h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-300">Grupo gratuito no Telegram só pra receber oferta de PC, hardware, periférico e setup gamer das lojas oficiais: Mercado Livre, Shopee, TikTok Shop, Terabyte, Amazon e outros sites. Cada post mostra a loja oficial, o preço com data e o link oficial da loja pra comprar direto nela. Sem enrolação e sem preço inventado. #publi</p>
-            <a href="https://t.me/mirandadeveloper_ofertas" target="_blank" rel="noopener noreferrer" className="btn-shine mt-6 inline-block rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-6 py-3.5 font-semibold text-night-950">Entrar na comunidade de ofertas no Telegram</a>
+            <h2 className="font-display mt-2 text-3xl font-bold text-white">{tx.communityTitle}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-300">{tx.communityText}</p>
+            <a href="https://t.me/mirandadeveloper_ofertas" target="_blank" rel="noopener noreferrer" className="btn-shine mt-6 inline-block rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-6 py-3.5 font-semibold text-night-950">{tx.communityButton}</a>
           </div>
         </section>
         <Contact />
@@ -249,5 +252,14 @@ export default function App() {
       <AuthModal />
     </QuoteProvider>
     </AuthProvider>
+  )
+}
+
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <SiteApp />
+    </LanguageProvider>
   )
 }
