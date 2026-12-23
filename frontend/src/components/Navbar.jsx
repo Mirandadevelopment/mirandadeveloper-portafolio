@@ -9,6 +9,7 @@
 import { useEffect, useState } from 'react'
 import { site } from '../config/site.js'
 import { useAuth } from '../store/AuthContext.jsx'
+import { texts, useLanguage } from '../i18n.jsx'
 
 const links = [
   { label: 'Início', href: '#inicio' },
@@ -36,6 +37,8 @@ export default function Navbar({ proMode = false, onToggleProMode }) {
   const [active, setActive] = useState('#inicio')
   const [userMenuOpen, setUserMenuOpen] = useState(false)
   const { isLoggedIn, name, email, validating, openAuth, logout } = useAuth()
+  const { lang, setLang } = useLanguage()
+  const tx = texts[lang]
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -80,7 +83,7 @@ export default function Navbar({ proMode = false, onToggleProMode }) {
     }
   }, [open])
 
-  const firstName = String(name || '').split(' ')[0] || 'Cliente'
+  const firstName = String(name || '').split(' ')[0] || tx.client
   const initial = (firstName[0] || 'C').toUpperCase()
 
   return (
@@ -90,7 +93,7 @@ export default function Navbar({ proMode = false, onToggleProMode }) {
       }`}
     >
       <nav className="site-navigation mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a href="#inicio" className="site-brand flex items-center gap-2 font-display text-sm font-bold tracking-wide text-white sm:text-base" aria-label={`${site.name} — início`}>
+        <a href="#inicio" className="site-brand flex items-center gap-2 font-display text-sm font-bold tracking-wide text-white sm:text-base" aria-label={`${site.name} — ${tx.home}`}>
           <span className="reactor-core scale-75" aria-hidden="true" />
           miranda<span className="text-gradient">developer</span>
         </a>
@@ -107,7 +110,7 @@ export default function Navbar({ proMode = false, onToggleProMode }) {
                     isActive ? 'text-neon-cyan' : 'text-slate-300 hover:text-neon-cyan'
                   }`}
                 >
-                  {l.label}
+                  {tx.nav[l.href] || l.label}
                   <span
                     className={`absolute -bottom-1 left-0 h-px bg-gradient-to-r from-neon-cyan to-neon-purple transition-all duration-300 ${
                       isActive ? 'w-full' : 'w-0 group-hover:w-full'
@@ -120,6 +123,15 @@ export default function Navbar({ proMode = false, onToggleProMode }) {
         </ul>
 
         <div className="flex items-center gap-3">
+          <div className="flex items-center rounded-full border border-neon-cyan/30 bg-night-800/60 p-0.5 font-mono text-[11px] font-bold" role="group" aria-label={tx.language}>
+            {['pt', 'en'].map((code) => (
+              <button key={code} type="button" onClick={() => setLang(code)} aria-pressed={lang === code}
+                className={`rounded-full px-2.5 py-1 uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan ${lang === code ? 'bg-gradient-to-r from-neon-cyan to-neon-purple text-night-950' : 'text-slate-300 hover:text-neon-cyan'}`}>
+                {code}
+              </button>
+            ))}
+          </div>
+
           <button
             type="button"
             onClick={onToggleProMode}
@@ -137,10 +149,10 @@ export default function Navbar({ proMode = false, onToggleProMode }) {
 
           {/* Conta do cliente (loja gamer): Entrar ou menu do usuário */}
           {validating ? (
-            <span className="hidden h-9 items-center rounded-full border border-night-700 px-3 text-xs text-slate-500 sm:inline-flex">Carregando…</span>
+            <span className="hidden h-9 items-center rounded-full border border-night-700 px-3 text-xs text-slate-500 sm:inline-flex">{tx.loading}</span>
           ) : isLoggedIn ? (
             <div className="relative">
-              <button type="button" onClick={() => setUserMenuOpen((v) => !v)} aria-expanded={userMenuOpen} aria-label={`Conta de ${firstName}`}
+              <button type="button" onClick={() => setUserMenuOpen((v) => !v)} aria-expanded={userMenuOpen} aria-label={`${tx.accountOf} ${firstName}`}
                 className="flex items-center gap-2 rounded-full border border-neon-cyan/40 bg-night-800/70 py-1.5 pr-3 pl-1.5 text-sm font-semibold text-white transition-colors hover:border-neon-cyan/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-r from-neon-cyan to-neon-purple font-display text-xs font-bold text-night-950" aria-hidden="true">{initial}</span>
                 <span className="hidden max-w-24 truncate sm:inline">{firstName}</span>
@@ -148,18 +160,18 @@ export default function Navbar({ proMode = false, onToggleProMode }) {
               </button>
               {userMenuOpen && (
                 <>
-                  <button type="button" aria-label="Fechar menu da conta" onClick={() => setUserMenuOpen(false)}
+                  <button type="button" aria-label={tx.closeAccount} onClick={() => setUserMenuOpen(false)}
                     className="fixed inset-0 z-10 cursor-default" tabIndex={-1} />
                   <div className="glass absolute right-0 z-20 mt-2 w-60 rounded-xl p-4 shadow-2xl shadow-black/60">
                     <p className="truncate text-sm font-bold text-white">{name}</p>
                     <p className="mt-0.5 truncate text-xs text-slate-400">{email}</p>
                     <a href="#loja" onClick={() => setUserMenuOpen(false)}
                       className="mt-3 block rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-4 py-2.5 text-center text-sm font-semibold text-night-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
-                      Minha loja
+                      {tx.myStore}
                     </a>
                     <button type="button" onClick={() => { setUserMenuOpen(false); logout() }}
                       className="mt-2 w-full rounded-lg border border-night-700 px-4 py-2.5 text-sm font-semibold text-slate-300 transition-colors hover:border-red-400/50 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
-                      Sair da conta
+                      {tx.signOut}
                     </button>
                   </div>
                 </>
@@ -168,7 +180,7 @@ export default function Navbar({ proMode = false, onToggleProMode }) {
           ) : (
             <button type="button" onClick={() => openAuth('login')}
               className="hidden rounded-lg border border-neon-cyan/40 px-4 py-2 text-sm font-semibold text-neon-cyan transition-colors hover:bg-neon-cyan/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan sm:inline-flex">
-              Entrar
+              {tx.signIn}
             </button>
           )}
 
@@ -176,13 +188,13 @@ export default function Navbar({ proMode = false, onToggleProMode }) {
             href="#loja"
             className="btn-shine hidden rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-5 py-2.5 text-sm font-semibold text-night-950 transition-transform duration-200 hover:scale-105 focus-visible:ring-2 focus-visible:ring-neon-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-night-950 lg:inline-flex"
           >
-            Iniciar missão
+            {tx.startMission}
           </a>
 
           <button
             onClick={() => setOpen(!open)}
             className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
-            aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+            aria-label={open ? tx.closeMenu : tx.openMenu}
             aria-expanded={open}
             aria-controls="menu-mobile"
           >
@@ -218,13 +230,13 @@ export default function Navbar({ proMode = false, onToggleProMode }) {
               <p className="mt-0.5 truncate text-xs text-slate-400">{email}</p>
               <button type="button" onClick={() => { setOpen(false); logout() }}
                 className="mt-3 w-full rounded-lg border border-night-700 px-4 py-2.5 text-sm font-semibold text-slate-300 transition-colors hover:border-red-400/50 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
-                Sair da conta
+                {tx.signOut}
               </button>
             </div>
           ) : (
             <button type="button" onClick={() => { setOpen(false); openAuth('login') }}
               className="mt-5 w-full rounded-lg border border-neon-cyan/40 px-4 py-3 text-sm font-semibold text-neon-cyan transition-colors hover:bg-neon-cyan/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
-              Entrar na loja
+              {tx.signInStore}
             </button>
           )}
           <button
