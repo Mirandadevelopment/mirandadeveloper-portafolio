@@ -172,3 +172,28 @@
 
 # Runtime data
 backend/data/
+
+# Segredos nunca no Git (Mirandadeveloper)
+.env.*
+!.env.example
+*.p12
+*.pfx
+id_rsa*
+credentials*.json
+*secret*.json
+*.py[cod]
+.venv/
+venv/
+.vscode/
+
+
+
+
+
+
+
+
+
+
+
+
